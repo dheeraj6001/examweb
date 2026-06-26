@@ -1,0 +1,716 @@
+<%- include('../templates/header') %>
+<style>
+:root{--navy:#0b1437;--blue:#1a56db;--green:#16a34a;--gold:#d97706;--purple:#7c3aed;}
+
+/* Hero */
+.cert-hero{background:linear-gradient(135deg,var(--navy) 0%,#111b47 100%);padding:90px 0 60px;overflow:hidden;}
+.cert-hero h1{color:#fff;font-weight:800;}
+.cert-hero p{color:#94a3b8;}
+
+/* Certificate mock */
+.cert-mock{background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);padding:0;overflow:hidden;position:relative;}
+.cert-mock-header{background:linear-gradient(135deg,var(--navy),#1e3a8a);padding:22px 28px;display:flex;align-items:center;justify-content:space-between;}
+.cert-mock-body{padding:28px 32px;}
+.cert-seal{width:60px;height:60px;border-radius:50%;border:3px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font-size:1.4rem;}
+.cert-divider{height:3px;background:linear-gradient(90deg,var(--gold),#fbbf24,var(--gold));border-radius:3px;margin:16px 0;}
+.cert-badge-strip{background:#f0fdf4;border-top:1px solid #dcfce7;padding:12px 28px;display:flex;align-items:center;gap:8px;}
+.qr-box{width:56px;height:56px;background:var(--navy);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.qr-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:36px;height:36px;}
+.qr-cell{border-radius:1px;}
+
+/* Feature cards */
+.feat-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:26px;height:100%;transition:.18s;}
+.feat-card:hover{box-shadow:0 10px 36px rgba(0,0,0,.08);transform:translateY(-4px);}
+.feat-icon{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:16px;}
+
+/* Steps */
+.step-line{position:relative;}
+.step-line::before{content:'';position:absolute;left:23px;top:52px;bottom:0;width:2px;background:#e2e8f0;z-index:0;}
+.step-line:last-child::before{display:none;}
+.step-num{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1;box-shadow:0 0 0 4px #eff6ff;}
+
+/* Customisation preview */
+.custom-card{border-radius:12px;overflow:hidden;border:2px solid transparent;transition:.2s;cursor:pointer;}
+.custom-card:hover,.custom-card.active{border-color:var(--blue);}
+.custom-card-header{padding:14px 18px;font-weight:700;font-size:.82rem;color:#fff;}
+.custom-card-body{padding:16px 18px;background:#fff;}
+
+/* Verification demo */
+.verify-screen{background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.08);}
+.verify-bar{background:#f8fafc;padding:10px 16px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:8px;}
+.verify-dot{width:8px;height:8px;border-radius:50%;}
+.url-pill{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:4px 14px;font-size:.75rem;color:#64748b;font-family:monospace;flex:1;}
+
+/* Comparison table */
+.cmp th{background:#f8fafc;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#64748b;padding:12px 18px;}
+.cmp td{padding:12px 18px;vertical-align:middle;font-size:.88rem;}
+.chk{color:var(--green);}
+.crs{color:#cbd5e1;}
+
+/* Stat strip */
+.stat-strip{background:var(--blue);padding:32px 0;}
+.stat-strip .num{font-size:2.2rem;font-weight:800;color:#fff;line-height:1;}
+.stat-strip .lbl{font-size:.8rem;color:#bfdbfe;margin-top:4px;}
+</style>
+
+<!-- ═══ HERO ═══ -->
+<section class="cert-hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <span class="badge mb-3 px-3 py-2" style="background:rgba(26,86,219,.25);color:#93c5fd;font-size:.78rem;">
+          <i class="bi bi-patch-check-fill me-1"></i>Digital Certificates
+        </span>
+        <h1 class="display-5 mb-3">Certificates in 60 seconds. Verified forever.</h1>
+        <p class="lead mb-4">Auto-generate QR-verified digital certificates the moment results are published. Branded, tamper-proof, and shareable directly on LinkedIn.</p>
+        <div class="d-flex gap-3 flex-wrap mb-4">
+          <a href="https://examrankers.com/contact" class="btn btn-primary btn-lg px-5">Start Free Trial</a>
+          <a href="https://examrankers.com/pricing" class="btn btn-outline-light btn-lg px-4">View Pricing</a>
+        </div>
+        <div class="d-flex gap-4 flex-wrap">
+                    <div>
+            <div class="fw-800 text-white" style="font-size:1.05rem;">60 sec</div>
+            <div style="font-size:.74rem;color:#64748b;">Certificate delivery</div>
+          </div>
+                    <div>
+            <div class="fw-800 text-white" style="font-size:1.05rem;">QR verified</div>
+            <div style="font-size:.74rem;color:#64748b;">Instant online check</div>
+          </div>
+                    <div>
+            <div class="fw-800 text-white" style="font-size:1.05rem;">Zero</div>
+            <div style="font-size:.74rem;color:#64748b;">Forgery incidents</div>
+          </div>
+                  </div>
+      </div>
+
+      <!-- Certificate mock-up -->
+      <div class="col-lg-7">
+        <div class="cert-mock">
+          <div class="cert-mock-header">
+            <div>
+              <div class="fw-800 text-white" style="font-size:1rem;letter-spacing:.5px;">GREENFIELD COLLEGE</div>
+              <div style="font-size:.72rem;color:#93c5fd;">Established 1984 · New Delhi</div>
+            </div>
+            <div class="cert-seal"><i class="bi bi-shield-fill-check"></i></div>
+          </div>
+          <div class="cert-mock-body">
+            <div class="text-center mb-3">
+              <div style="font-size:.72rem;color:#94a3b8;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">Certificate of Achievement</div>
+              <div class="cert-divider"></div>
+              <div style="font-size:.8rem;color:#64748b;margin-bottom:6px;">This is to certify that</div>
+              <div class="fw-800" style="font-size:1.4rem;color:var(--navy);">Arjun Mehta</div>
+              <div style="font-size:.8rem;color:#64748b;margin:6px 0;">has successfully completed</div>
+              <div class="fw-700" style="font-size:1rem;color:var(--blue);">Advanced Python Programming — Batch 2026</div>
+              <div class="cert-divider"></div>
+            </div>
+            <div class="row g-3 text-center mb-3">
+                            <div class="col-3">
+                <div style="background:#f8fafc;border-radius:8px;padding:10px 6px;">
+                  <div class="fw-700" style="color:var(--navy);font-size:.9rem;">87 / 100</div>
+                  <div style="font-size:.68rem;color:#94a3b8;">Score</div>
+                </div>
+              </div>
+                            <div class="col-3">
+                <div style="background:#f8fafc;border-radius:8px;padding:10px 6px;">
+                  <div class="fw-700" style="color:var(--navy);font-size:.9rem;">94th</div>
+                  <div style="font-size:.68rem;color:#94a3b8;">Percentile</div>
+                </div>
+              </div>
+                            <div class="col-3">
+                <div style="background:#f8fafc;border-radius:8px;padding:10px 6px;">
+                  <div class="fw-700" style="color:var(--navy);font-size:.9rem;">A+</div>
+                  <div style="font-size:.68rem;color:#94a3b8;">Grade</div>
+                </div>
+              </div>
+                            <div class="col-3">
+                <div style="background:#f8fafc;border-radius:8px;padding:10px 6px;">
+                  <div class="fw-700" style="color:var(--navy);font-size:.9rem;">18 Jun 2026</div>
+                  <div style="font-size:.68rem;color:#94a3b8;">Date</div>
+                </div>
+              </div>
+                          </div>
+            <div class="d-flex align-items-center gap-3">
+              <div class="qr-box">
+                <div class="qr-grid"><div class="qr-cell" style="background:#fff;"></div><div class="qr-cell" style="background:#fff;"></div><div class="qr-cell" style="background:#fff;"></div><div class="qr-cell" style="background:transparent;"></div><div class="qr-cell" style="background:#fff;"></div><div class="qr-cell" style="background:#fff;"></div><div class="qr-cell" style="background:transparent;"></div><div class="qr-cell" style="background:transparent;"></div><div class="qr-cell" style="background:#fff;"></div><div class="qr-cell" style="background:#fff;"></div><div class="qr-cell" style="background:transparent;"></div><div class="qr-cell" style="background:#fff;"></div><div class="qr-cell" style="background:#fff;"></div><div class="qr-cell" style="background:transparent;"></div><div class="qr-cell" style="background:#fff;"></div><div class="qr-cell" style="background:transparent;"></div><div class="qr-cell" style="background:transparent;"></div><div class="qr-cell" style="background:#fff;"></div><div class="qr-cell" style="background:transparent;"></div><div class="qr-cell" style="background:transparent;"></div><div class="qr-cell" style="background:#fff;"></div><div class="qr-cell" style="background:#fff;"></div><div class="qr-cell" style="background:#fff;"></div><div class="qr-cell" style="background:transparent;"></div><div class="qr-cell" style="background:#fff;"></div></div>              </div>
+              <div>
+                <div style="font-size:.7rem;color:#64748b;">Scan to verify instantly</div>
+                <div style="font-size:.72rem;font-family:monospace;color:var(--blue);">verify.examrankers.com/a7f3k2</div>
+              </div>
+              <div class="ms-auto text-end">
+                <div style="font-size:.68rem;color:#94a3b8;">Authorised by</div>
+                <div style="font-family:Georgia,serif;font-style:italic;font-size:.9rem;color:var(--navy);">Dr. K. Rajan</div>
+                <div style="width:80px;height:1px;background:#94a3b8;margin-left:auto;margin-top:2px;"></div>
+                <div style="font-size:.64rem;color:#94a3b8;">Principal</div>
+              </div>
+            </div>
+          </div>
+          <div class="cert-badge-strip">
+            <i class="bi bi-patch-check-fill text-success"></i>
+            <span style="font-size:.75rem;color:#166534;font-weight:600;">Tamper-proof · QR verified · Issued by ExamRankers</span>
+            <span class="ms-auto" style="font-size:.72rem;color:#94a3b8;">ID: GC-2026-08471</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STAT STRIP ═══ -->
+<div class="stat-strip">
+  <div class="container">
+    <div class="row g-3 text-center">
+            <div class="col-6 col-md-3">
+        <div class="num">50 lakh+</div>
+        <div class="lbl">Certificates issued</div>
+      </div>
+            <div class="col-6 col-md-3">
+        <div class="num">0</div>
+        <div class="lbl">Forgery incidents</div>
+      </div>
+            <div class="col-6 col-md-3">
+        <div class="num">60 sec</div>
+        <div class="lbl">From result to certificate</div>
+      </div>
+            <div class="col-6 col-md-3">
+        <div class="num">3 sec</div>
+        <div class="lbl">Employer verification time</div>
+      </div>
+          </div>
+  </div>
+</div>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <span class="badge mb-2 px-3 py-2" style="background:#f0fdf4;color:var(--green);font-size:.78rem;">How It Works</span>
+        <h2 class="fw-800 mb-3" style="color:var(--navy);">From exam end to certificate — fully automatic</h2>
+        <p class="text-muted">No manual steps. No admin time. Candidates get their certificate the moment results are finalised.</p>
+      </div>
+      <div class="col-lg-7">
+                <div class="d-flex gap-3 mb-4 step-line">
+          <div class="step-num mt-1">1</div>
+          <div class="pb-2">
+            <h6 class="fw-700 mb-1" style="color:var(--navy);">Exam closes &amp; auto-marking completes</h6>
+            <p class="text-muted mb-0" style="font-size:.87rem;">MCQ answers are marked instantly. Descriptive answers go through your evaluator panel. Pass/fail status is determined by your configured passing mark.</p>
+          </div>
+        </div>
+                <div class="d-flex gap-3 mb-4 step-line">
+          <div class="step-num mt-1">2</div>
+          <div class="pb-2">
+            <h6 class="fw-700 mb-1" style="color:var(--navy);">Results are published</h6>
+            <p class="text-muted mb-0" style="font-size:.87rem;">You click Publish (or set auto-publish). All candidate scores, ranks, and pass/fail statuses are locked.</p>
+          </div>
+        </div>
+                <div class="d-flex gap-3 mb-4 step-line">
+          <div class="step-num mt-1">3</div>
+          <div class="pb-2">
+            <h6 class="fw-700 mb-1" style="color:var(--navy);">Certificates auto-generate in bulk</h6>
+            <p class="text-muted mb-0" style="font-size:.87rem;">ExamRankers generates a personalised PDF certificate for every passing candidate — with your logo, signatory, score, grade, and a unique QR code — in under 60 seconds regardless of batch size.</p>
+          </div>
+        </div>
+                <div class="d-flex gap-3 mb-4 step-line">
+          <div class="step-num mt-1">4</div>
+          <div class="pb-2">
+            <h6 class="fw-700 mb-1" style="color:var(--navy);">Candidates are notified by email</h6>
+            <p class="text-muted mb-0" style="font-size:.87rem;">Each candidate receives a direct download link for their certificate. They can also access it any time from their candidate portal.</p>
+          </div>
+        </div>
+                <div class="d-flex gap-3 mb-4 step-line">
+          <div class="step-num mt-1">5</div>
+          <div class="pb-2">
+            <h6 class="fw-700 mb-1" style="color:var(--navy);">Employers verify in 3 seconds</h6>
+            <p class="text-muted mb-0" style="font-size:.87rem;">Anyone with the certificate can scan the QR code or visit the verification link to instantly confirm authenticity — no login, no call, no email.</p>
+          </div>
+        </div>
+              </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURES ═══ -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="badge mb-2 px-3 py-2" style="background:#eff6ff;color:var(--blue);font-size:.78rem;">Features</span>
+      <h2 class="fw-800" style="color:var(--navy);">Everything a world-class certificate needs</h2>
+    </div>
+    <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#eff6ff;color:var(--blue);"><i class="bi bi-qr-code"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">QR-Code Verification</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Every certificate carries a unique QR code linked to an immutable verification page. Scanning it shows the candidate name, exam, score, date, and issuing institution — no login required.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#faf5ff;color:var(--purple);"><i class="bi bi-palette-fill"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">Fully Branded Templates</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Your logo, institution name, signature, and colour scheme. Candidates see your brand — not ours. Upload your letterhead and we do the rest.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#f0fdf4;color:var(--green);"><i class="bi bi-lightning-fill"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">Bulk Generation in 60 Seconds</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Issue 10 or 10,000 certificates in the same time. Auto-generation scales instantly — no queue, no wait.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#eff6ff;color:var(--blue);"><i class="bi bi-linkedin"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">LinkedIn Share Button</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Candidates can add their certificate directly to their LinkedIn profile with one click, instantly broadcasting their achievement.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#fff7ed;color:var(--gold);"><i class="bi bi-shield-lock-fill"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">Tamper-Proof by Design</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Certificates are cryptographically signed. Any modification to the PDF invalidates the QR verification — making forgery immediately detectable.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#fee2e2;color:#dc2626;"><i class="bi bi-file-earmark-pdf-fill"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">High-Resolution PDF</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Print-ready PDFs at A4 and letter sizes. Suitable for framing, official records, and digital sharing.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#f0fdfa;color:#0d9488;"><i class="bi bi-translate"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">Multi-language Support</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Issue certificates in English, Hindi, Tamil, Telugu, Bengali, and 12 other languages — automatically based on candidate preference.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#fdf2f8;color:#be185d;"><i class="bi bi-clock-history"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">Permanent Archive</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Certificates remain verifiable permanently — even if the candidate loses their copy. Institutions can re-issue any certificate from the archive in seconds.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#f8fafc;color:var(--navy);"><i class="bi bi-calendar-check-fill"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">Expiry &amp; Re-Certification</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Set certificate validity periods for compliance or professional certifications. Candidates receive automatic renewal reminders before expiry.</p>
+        </div>
+      </div>
+          </div>
+  </div>
+</section>
+
+<!-- ═══ VERIFICATION DEMO ═══ -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <span class="badge mb-2 px-3 py-2" style="background:#f0fdf4;color:var(--green);font-size:.78rem;">Live Verification</span>
+        <h2 class="fw-800 mb-3" style="color:var(--navy);">Employers verify in 3 seconds. No login needed.</h2>
+        <p class="text-muted mb-4">Anyone — HR managers, admission officers, or clients — can scan the QR code or visit the verification link. They see exactly what the institution recorded. No phone calls, no email chains, no waiting.</p>
+        <ul class="list-unstyled">
+                    <li class="d-flex gap-2 mb-2" style="font-size:.9rem;color:#374151;">
+            <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:var(--green);"></i>Publicly accessible — no account needed to verify          </li>
+                    <li class="d-flex gap-2 mb-2" style="font-size:.9rem;color:#374151;">
+            <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:var(--green);"></i>Shows institution name, exam title, score, grade, and date          </li>
+                    <li class="d-flex gap-2 mb-2" style="font-size:.9rem;color:#374151;">
+            <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:var(--green);"></i>Modification to certificate instantly invalidates verification          </li>
+                    <li class="d-flex gap-2 mb-2" style="font-size:.9rem;color:#374151;">
+            <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:var(--green);"></i>Works on mobile — scan QR with any smartphone camera          </li>
+                    <li class="d-flex gap-2 mb-2" style="font-size:.9rem;color:#374151;">
+            <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:var(--green);"></i>Verification page stays live permanently          </li>
+                  </ul>
+      </div>
+      <div class="col-lg-6">
+        <div class="verify-screen">
+          <div class="verify-bar">
+            <span class="verify-dot" style="background:#ef4444;"></span>
+            <span class="verify-dot" style="background:#f59e0b;"></span>
+            <span class="verify-dot" style="background:#22c55e;"></span>
+            <div class="url-pill ms-2">verify.examrankers.com/a7f3k2</div>
+            <i class="bi bi-lock-fill text-success ms-2" style="font-size:.8rem;"></i>
+          </div>
+          <div class="p-4">
+            <div class="d-flex align-items-center gap-3 mb-4 p-3 rounded-3" style="background:#f0fdf4;border:1px solid #bbf7d0;">
+              <i class="bi bi-patch-check-fill text-success fs-2"></i>
+              <div>
+                <div class="fw-700" style="color:#166534;">Certificate Verified</div>
+                <div style="font-size:.8rem;color:#16a34a;">This certificate is authentic and has not been tampered with.</div>
+              </div>
+            </div>
+            <table class="table table-borderless mb-0" style="font-size:.85rem;">
+                            <tbody><tr>
+                <td style="color:#64748b;width:38%;padding:6px 0;">Candidate</td>
+                <td style="font-weight:600;color:var(--navy);padding:6px 0;">Arjun Mehta</td>
+              </tr>
+                            <tr>
+                <td style="color:#64748b;width:38%;padding:6px 0;">Exam</td>
+                <td style="font-weight:600;color:var(--navy);padding:6px 0;">Advanced Python Programming</td>
+              </tr>
+                            <tr>
+                <td style="color:#64748b;width:38%;padding:6px 0;">Issued by</td>
+                <td style="font-weight:600;color:var(--navy);padding:6px 0;">Greenfield College, New Delhi</td>
+              </tr>
+                            <tr>
+                <td style="color:#64748b;width:38%;padding:6px 0;">Score</td>
+                <td style="font-weight:600;color:var(--navy);padding:6px 0;">87 / 100 &nbsp;·&nbsp; Grade A+</td>
+              </tr>
+                            <tr>
+                <td style="color:#64748b;width:38%;padding:6px 0;">Percentile</td>
+                <td style="font-weight:600;color:var(--navy);padding:6px 0;">94th</td>
+              </tr>
+                            <tr>
+                <td style="color:#64748b;width:38%;padding:6px 0;">Date of Issue</td>
+                <td style="font-weight:600;color:var(--navy);padding:6px 0;">18 June 2026</td>
+              </tr>
+                            <tr>
+                <td style="color:#64748b;width:38%;padding:6px 0;">Certificate ID</td>
+                <td style="font-weight:600;color:var(--navy);padding:6px 0;">GC-2026-08471</td>
+              </tr>
+                            <tr>
+                <td style="color:#64748b;width:38%;padding:6px 0;">Status</td>
+                <td style="font-weight:600;color:var(--navy);padding:6px 0;"><span class="badge" style="background:#dcfce7;color:#16a34a;">Valid</span></td>
+              </tr>
+                          </tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CUSTOMISATION ═══ -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="badge mb-2 px-3 py-2" style="background:#faf5ff;color:var(--purple);font-size:.78rem;">Branding &amp; Customisation</span>
+      <h2 class="fw-800" style="color:var(--navy);">Your certificate. Your identity.</h2>
+      <p class="text-muted" style="max-width:520px;margin:.75rem auto 0;">Upload your institution's logo, configure the layout, add signatory details, and choose your colour palette. We handle the rest.</p>
+    </div>
+    <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+        <div class="d-flex gap-3 p-3 border rounded-3 bg-white h-100" style="transition:.15s;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#faf5ff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="bi bi-image-fill" style="color:var(--purple);font-size:1.1rem;"></i>
+          </div>
+          <div>
+            <h6 class="fw-700 mb-1" style="color:var(--navy);font-size:.88rem;">Institution Logo</h6>
+            <p class="text-muted mb-0" style="font-size:.8rem;">Upload your logo in any format. It appears on every certificate, email, and verification page.</p>
+          </div>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="d-flex gap-3 p-3 border rounded-3 bg-white h-100" style="transition:.15s;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#faf5ff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="bi bi-pen-fill" style="color:var(--purple);font-size:1.1rem;"></i>
+          </div>
+          <div>
+            <h6 class="fw-700 mb-1" style="color:var(--navy);font-size:.88rem;">Digital Signatory</h6>
+            <p class="text-muted mb-0" style="font-size:.8rem;">Add up to 3 authorised signatories with their uploaded signature images and designations.</p>
+          </div>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="d-flex gap-3 p-3 border rounded-3 bg-white h-100" style="transition:.15s;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#faf5ff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="bi bi-palette2" style="color:var(--purple);font-size:1.1rem;"></i>
+          </div>
+          <div>
+            <h6 class="fw-700 mb-1" style="color:var(--navy);font-size:.88rem;">Brand Colours</h6>
+            <p class="text-muted mb-0" style="font-size:.8rem;">Set your primary and accent colours. The header, footer, and highlights match your brand identity.</p>
+          </div>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="d-flex gap-3 p-3 border rounded-3 bg-white h-100" style="transition:.15s;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#faf5ff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="bi bi-fonts" style="color:var(--purple);font-size:1.1rem;"></i>
+          </div>
+          <div>
+            <h6 class="fw-700 mb-1" style="color:var(--navy);font-size:.88rem;">Certificate Text</h6>
+            <p class="text-muted mb-0" style="font-size:.8rem;">Customise the award text, sub-text, and footer copy. Add a tagline, accreditation body name, or custom message.</p>
+          </div>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="d-flex gap-3 p-3 border rounded-3 bg-white h-100" style="transition:.15s;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#faf5ff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="bi bi-layout-text-window-reverse" style="color:var(--purple);font-size:1.1rem;"></i>
+          </div>
+          <div>
+            <h6 class="fw-700 mb-1" style="color:var(--navy);font-size:.88rem;">Template Layout</h6>
+            <p class="text-muted mb-0" style="font-size:.8rem;">Choose from portrait or landscape orientation. Two-column or centred single-column layout.</p>
+          </div>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="d-flex gap-3 p-3 border rounded-3 bg-white h-100" style="transition:.15s;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#faf5ff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="bi bi-award-fill" style="color:var(--purple);font-size:1.1rem;"></i>
+          </div>
+          <div>
+            <h6 class="fw-700 mb-1" style="color:var(--navy);font-size:.88rem;">Grade / Score Display</h6>
+            <p class="text-muted mb-0" style="font-size:.8rem;">Show or hide the score, percentile, grade letter, or pass/fail status — your choice per exam.</p>
+          </div>
+        </div>
+      </div>
+          </div>
+  </div>
+</section>
+
+<!-- ═══ USE CASES ═══ -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="fw-800 text-center mb-5" style="color:var(--navy);">Who uses digital certificates</h2>
+    <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#eff6ff;color:var(--blue);"><i class="bi bi-mortarboard-fill"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">Universities &amp; Colleges</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Issue end-semester and convocation certificates to thousands of students in minutes. Eliminates 3 weeks of printing and dispatch.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#faf5ff;color:var(--purple);"><i class="bi bi-briefcase-fill"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">Corporate L&amp;D</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Certify employees after completing compliance training, skill development, or onboarding assessments. Auto-expiry for re-certification.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#f1f5f9;color:var(--navy);"><i class="bi bi-buildings-fill"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">Certification Bodies</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Issue professional and vocational certificates with full audit trail. QR verification satisfies employer and regulatory requirements.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#f0fdf4;color:var(--green);"><i class="bi bi-person-check-fill"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">Coaching Institutes</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Reward mock exam toppers and scholarship test qualifiers. LinkedIn-shareable certificates drive organic brand promotion.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#fffbeb;color:var(--gold);"><i class="bi bi-award-fill"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">EdTech Platforms</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Add credentialing to your course completion flow. Shareable certificates are proven to increase course completion rates by 40%.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#f0fdfa;color:#0d9488;"><i class="bi bi-hospital-fill"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">Healthcare &amp; Compliance</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Issue mandatory training certificates (POSH, fire safety, first aid) with auto-reminder before annual expiry date.</p>
+        </div>
+      </div>
+          </div>
+  </div>
+</section>
+
+<!-- ═══ PLAN COMPARISON ═══ -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="fw-800 text-center mb-2" style="color:var(--navy);">Certificates by plan</h2>
+    <p class="text-center text-muted mb-5">All plans include digital certificates. Advanced branding and expiry management on higher plans.</p>
+    <div class="table-responsive rounded-3 border shadow-sm">
+      <table class="table cmp mb-0 bg-white">
+        <thead>
+          <tr>
+            <th style="width:46%;">Feature</th>
+            <th class="text-center">Starter</th>
+            <th class="text-center" style="background:#eff6ff;">Professional</th>
+            <th class="text-center">Enterprise</th>
+          </tr>
+        </thead>
+        <tbody>
+                    <tr>
+            <td class="text-muted">Auto-generated PDF certificates</td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center bg-light">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                      </tr>
+                    <tr>
+            <td class="text-muted">QR verification page</td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center bg-light">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                      </tr>
+                    <tr>
+            <td class="text-muted">Institution logo on certificate</td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center bg-light">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                      </tr>
+                    <tr>
+            <td class="text-muted">Candidate email delivery</td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center bg-light">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                      </tr>
+                    <tr>
+            <td class="text-muted">Permanent verification archive</td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center bg-light">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                      </tr>
+                    <tr>
+            <td class="text-muted">Custom brand colours &amp; layout</td>
+                        <td class="text-center ">
+              <i class="bi bi-x-circle-fill crs fs-5"></i>            </td>
+                        <td class="text-center bg-light">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                      </tr>
+                    <tr>
+            <td class="text-muted">Digital signatory (up to 3)</td>
+                        <td class="text-center ">
+              <i class="bi bi-x-circle-fill crs fs-5"></i>            </td>
+                        <td class="text-center bg-light">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                      </tr>
+                    <tr>
+            <td class="text-muted">Custom certificate text &amp; tagline</td>
+                        <td class="text-center ">
+              <i class="bi bi-x-circle-fill crs fs-5"></i>            </td>
+                        <td class="text-center bg-light">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                      </tr>
+                    <tr>
+            <td class="text-muted">LinkedIn share integration</td>
+                        <td class="text-center ">
+              <i class="bi bi-x-circle-fill crs fs-5"></i>            </td>
+                        <td class="text-center bg-light">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                      </tr>
+                    <tr>
+            <td class="text-muted">Multi-language certificates</td>
+                        <td class="text-center ">
+              <i class="bi bi-x-circle-fill crs fs-5"></i>            </td>
+                        <td class="text-center bg-light">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                      </tr>
+                    <tr>
+            <td class="text-muted">Certificate expiry &amp; auto-reminder</td>
+                        <td class="text-center ">
+              <i class="bi bi-x-circle-fill crs fs-5"></i>            </td>
+                        <td class="text-center bg-light">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                      </tr>
+                    <tr>
+            <td class="text-muted">Bulk re-issue from archive</td>
+                        <td class="text-center ">
+              <i class="bi bi-x-circle-fill crs fs-5"></i>            </td>
+                        <td class="text-center bg-light">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                      </tr>
+                    <tr>
+            <td class="text-muted">Custom verification domain</td>
+                        <td class="text-center ">
+              <i class="bi bi-x-circle-fill crs fs-5"></i>            </td>
+                        <td class="text-center bg-light">
+              <i class="bi bi-x-circle-fill crs fs-5"></i>            </td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                      </tr>
+                    <tr>
+            <td class="text-muted">Accreditation body branding</td>
+                        <td class="text-center ">
+              <i class="bi bi-x-circle-fill crs fs-5"></i>            </td>
+                        <td class="text-center bg-light">
+              <i class="bi bi-x-circle-fill crs fs-5"></i>            </td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                      </tr>
+                    <tr>
+            <td class="text-muted">API-driven certificate issuance</td>
+                        <td class="text-center ">
+              <i class="bi bi-x-circle-fill crs fs-5"></i>            </td>
+                        <td class="text-center bg-light">
+              <i class="bi bi-x-circle-fill crs fs-5"></i>            </td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                      </tr>
+                    <tr>
+            <td class="text-muted">Embossed seal design option</td>
+                        <td class="text-center ">
+              <i class="bi bi-x-circle-fill crs fs-5"></i>            </td>
+                        <td class="text-center bg-light">
+              <i class="bi bi-x-circle-fill crs fs-5"></i>            </td>
+                        <td class="text-center ">
+              <i class="bi bi-check-circle-fill chk fs-5"></i>            </td>
+                      </tr>
+                  </tbody>
+      </table>
+    </div>
+    <div class="text-center mt-4">
+      <a href="https://examrankers.com/pricing" class="btn btn-outline-primary px-4">See full pricing →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIAL ═══ -->
+<section class="py-5 bg-light">
+  <div class="container" style="max-width:800px;">
+    <div style="border-left:5px solid var(--green);background:#f0fdf4;border-radius:0 14px 14px 0;padding:28px 32px;">
+      <i class="bi bi-quote fs-1 mb-3 d-block" style="color:var(--green);opacity:.4;"></i>
+      <p class="fs-5 fst-italic text-muted mb-4">"Auto certificates with QR verification have impressed students and employers alike. What used to take our admin team 3 weeks of printing and dispatching now takes 60 seconds. Parents share the certificates on WhatsApp the same evening results are published."</p>
+      <div class="d-flex align-items-center gap-3">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;">K</div>
+        <div>
+          <strong style="color:var(--navy);">Kavitha Rajan</strong>
+          <div class="text-muted small">Principal, Greenfield College</div>
+        </div>
+        <div class="ms-auto">
+          <i class="bi bi-star-fill" style="color:#f59e0b;font-size:.9rem;"></i><i class="bi bi-star-fill" style="color:#f59e0b;font-size:.9rem;"></i><i class="bi bi-star-fill" style="color:#f59e0b;font-size:.9rem;"></i><i class="bi bi-star-fill" style="color:#f59e0b;font-size:.9rem;"></i><i class="bi bi-star-fill" style="color:#f59e0b;font-size:.9rem;"></i>        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="py-5 text-center" style="background:linear-gradient(135deg,var(--navy),#111b47);">
+  <div class="container">
+    <h2 class="fw-800 text-white mb-3">Start issuing beautiful, verified certificates today</h2>
+    <p class="mb-4" style="color:#94a3b8;max-width:480px;margin:0 auto 1.5rem;">Try ExamRankers free for 30 days. No credit card required. Your first certificates are ready in under 10 minutes.</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a href="https://examrankers.com/contact" class="btn btn-primary btn-lg px-5">Start Free Trial</a>
+      <a href="https://examrankers.com/contact" class="btn btn-outline-light btn-lg px-4">Book a Demo</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../templates/footer') %>

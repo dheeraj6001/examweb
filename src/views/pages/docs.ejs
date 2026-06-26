@@ -1,0 +1,222 @@
+<%- include('../templates/header') %>
+
+<style>
+:root{--navy:#0b1437;--blue:#1a56db;}
+.docs-hero{background:linear-gradient(135deg,var(--navy),#111b47);padding:60px 0 40px;}
+.doc-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;height:100%;transition:.18s;text-decoration:none;color:inherit;display:block;}
+.doc-card:hover{border-color:var(--blue);box-shadow:0 8px 30px rgba(26,86,219,.1);transform:translateY(-3px);color:inherit;}
+.doc-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:16px;}
+.doc-badge{font-size:.7rem;padding:3px 10px;border-radius:20px;font-weight:600;}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sidebar-link{display:block;padding:7px 12px;border-radius:8px;font-size:.85rem;color:#374151;text-decoration:none;transition:.12s;}
+.sidebar-link:hover{background:#eff6ff;color:var(--blue);}
+</style>
+
+<div class="docs-hero text-center">
+  <div class="container">
+    <h1 class="fw-bold text-white mb-2">Documentation</h1>
+    <p class="mb-4" style="color:#94a3b8;">Guides, references, and examples to help you get the most out of ExamRankers.</p>
+    <div class="mx-auto" style="max-width:480px;">
+      <div class="input-group input-group-lg">
+        <span class="input-group-text bg-white border-0"><i class="bi bi-search text-muted"></i></span>
+        <input type="text" class="form-control border-0 shadow-none" placeholder="Search documentation…">
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="py-5">
+  <div class="container">
+
+    <h3 class="fw-bold mb-4" style="color:var(--navy);">Browse by topic</h3>
+    <div class="row g-4 mb-5">
+
+      <div class="col-md-6 col-lg-3">
+        <a href="/help" class="doc-card">
+          <div class="doc-icon" style="background:#eff6ff;color:var(--blue);"><i class="bi bi-rocket-takeoff-fill"></i></div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <h6 class="fw-bold mb-0" style="color:var(--navy);">Quick Start</h6>
+            <span class="doc-badge" style="background:#f1f5f9;color:#64748b;">Beginner</span>
+          </div>
+          <p class="text-muted small mb-3">Get your first exam live in under 10 minutes.</p>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:var(--blue);"></i>Platform overview</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:var(--blue);"></i>Account setup</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:var(--blue);"></i>Your first exam</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:var(--blue);"></i>Inviting candidates</li>
+          </ul>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <a href="/help" class="doc-card">
+          <div class="doc-icon" style="background:#f0fdf4;color:#16a34a;"><i class="bi bi-journal-text"></i></div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <h6 class="fw-bold mb-0" style="color:var(--navy);">Exam Setup</h6>
+            <span class="doc-badge" style="background:#f1f5f9;color:#64748b;">Core</span>
+          </div>
+          <p class="text-muted small mb-3">Create, configure, and schedule exams.</p>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#16a34a;"></i>Exam types & modes</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#16a34a;"></i>Sections & timing</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#16a34a;"></i>Negative marking</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#16a34a;"></i>Scheduling & access control</li>
+          </ul>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <a href="/help" class="doc-card">
+          <div class="doc-icon" style="background:#fff7ed;color:#ea580c;"><i class="bi bi-collection-fill"></i></div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <h6 class="fw-bold mb-0" style="color:var(--navy);">Question Bank</h6>
+            <span class="doc-badge" style="background:#f1f5f9;color:#64748b;">Core</span>
+          </div>
+          <p class="text-muted small mb-3">Build and manage your question library.</p>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#ea580c;"></i>Question types</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#ea580c;"></i>Bulk import (Excel/CSV)</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#ea580c;"></i>Tags & difficulty</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#ea580c;"></i>Smart randomisation</li>
+          </ul>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <a href="/help" class="doc-card">
+          <div class="doc-icon" style="background:#faf5ff;color:#7c3aed;"><i class="bi bi-check2-all"></i></div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <h6 class="fw-bold mb-0" style="color:var(--navy);">Marking</h6>
+            <span class="doc-badge" style="background:#f1f5f9;color:#64748b;">Core</span>
+          </div>
+          <p class="text-muted small mb-3">Configure auto and manual marking.</p>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#7c3aed;"></i>Auto-marking rules</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#7c3aed;"></i>Descriptive marking</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#7c3aed;"></i>Blind marking</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#7c3aed;"></i>Partial credit & rubrics</li>
+          </ul>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <a href="/analytics" class="doc-card">
+          <div class="doc-icon" style="background:#f0fdfa;color:#0d9488;"><i class="bi bi-bar-chart-fill"></i></div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <h6 class="fw-bold mb-0" style="color:var(--navy);">Analytics</h6>
+            <span class="doc-badge" style="background:#f1f5f9;color:#64748b;">Core</span>
+          </div>
+          <p class="text-muted small mb-3">Measure outcomes and export data.</p>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#0d9488;"></i>Score reports</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#0d9488;"></i>Rank lists</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#0d9488;"></i>Topic-wise analysis</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#0d9488;"></i>Exporting data</li>
+          </ul>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <a href="/ai-proctoring" class="doc-card">
+          <div class="doc-icon" style="background:#fff1f2;color:#e11d48;"><i class="bi bi-shield-lock-fill"></i></div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <h6 class="fw-bold mb-0" style="color:var(--navy);">Proctoring</h6>
+            <span class="doc-badge" style="background:#faf5ff;color:#7c3aed;">Pro</span>
+          </div>
+          <p class="text-muted small mb-3">Set up a cheat-proof exam environment.</p>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#e11d48;"></i>Browser lockdown</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#e11d48;"></i>AI proctoring</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#e11d48;"></i>Live video proctoring</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#e11d48;"></i>Audit logs</li>
+          </ul>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <a href="/help" class="doc-card">
+          <div class="doc-icon" style="background:#eff6ff;color:var(--blue);"><i class="bi bi-plug-fill"></i></div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <h6 class="fw-bold mb-0" style="color:var(--navy);">Integrations</h6>
+            <span class="doc-badge" style="background:#faf5ff;color:#7c3aed;">Pro</span>
+          </div>
+          <p class="text-muted small mb-3">Connect ExamRankers to your tools.</p>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:var(--blue);"></i>HRMS / LMS (SCORM)</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:var(--blue);"></i>Razorpay payments</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:var(--blue);"></i>SAML / SSO</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:var(--blue);"></i>Webhook events</li>
+          </ul>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <a href="/api-docs" class="doc-card">
+          <div class="doc-icon" style="background:#f8fafc;color:#0b1437;"><i class="bi bi-code-slash"></i></div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <h6 class="fw-bold mb-0" style="color:var(--navy);">REST API</h6>
+            <span class="doc-badge" style="background:#faf5ff;color:#7c3aed;">Pro</span>
+          </div>
+          <p class="text-muted small mb-3">Automate everything with our API.</p>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#0b1437;"></i>Authentication (JWT)</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#0b1437;"></i>Endpoints reference</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#0b1437;"></i>Rate limits</li>
+            <li class="mb-1" style="font-size:.8rem;color:#64748b;"><i class="bi bi-arrow-right-short" style="color:#0b1437;"></i>Code examples</li>
+          </ul>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Quick start steps -->
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-8">
+        <div class="border rounded-3 p-4 bg-white">
+          <h4 class="fw-bold mb-4" style="color:var(--navy);">Quick Start — first exam in 5 steps</h4>
+          <div class="d-flex gap-3 mb-4">
+            <div class="step-num mt-1">1</div>
+            <div><h6 class="fw-bold mb-1" style="color:var(--navy);">Create your account</h6><p class="text-muted mb-0" style="font-size:.88rem;">Sign up at examrankers.com. No credit card needed. Your 30-day trial starts immediately.</p></div>
+          </div>
+          <div class="d-flex gap-3 mb-4">
+            <div class="step-num mt-1">2</div>
+            <div><h6 class="fw-bold mb-1" style="color:var(--navy);">Set up your question bank</h6><p class="text-muted mb-0" style="font-size:.88rem;">Go to Question Bank → Add Question. Add MCQs, descriptive, or fill-in-the-blank questions. Tag them by subject and difficulty.</p></div>
+          </div>
+          <div class="d-flex gap-3 mb-4">
+            <div class="step-num mt-1">3</div>
+            <div><h6 class="fw-bold mb-1" style="color:var(--navy);">Create an exam</h6><p class="text-muted mb-0" style="font-size:.88rem;">Dashboard → Create Exam. Set the name, duration, passing marks, and select questions from your bank. Enable negative marking or section timing if needed.</p></div>
+          </div>
+          <div class="d-flex gap-3 mb-4">
+            <div class="step-num mt-1">4</div>
+            <div><h6 class="fw-bold mb-1" style="color:var(--navy);">Invite candidates</h6><p class="text-muted mb-0" style="font-size:.88rem;">Exam → Candidates → Invite. Upload a CSV of email addresses or share the direct exam link. Candidates get a login email automatically.</p></div>
+          </div>
+          <div class="d-flex gap-3 mb-4">
+            <div class="step-num mt-1">5</div>
+            <div><h6 class="fw-bold mb-1" style="color:var(--navy);">Review results</h6><p class="text-muted mb-0" style="font-size:.88rem;">After the exam window closes, go to Results. View scores, rank lists, and topic-wise analytics. Export to Excel or publish to candidates.</p></div>
+          </div>
+          <a href="/contact" class="btn btn-primary mt-2">Need help? Contact Support →</a>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="border rounded-3 p-4 bg-white mb-4">
+          <h6 class="fw-bold mb-3" style="color:var(--navy);">Popular articles</h6>
+          <a href="/help" class="sidebar-link"><i class="bi bi-file-text me-2"></i>How do I create a mock test?</a>
+          <a href="/help" class="sidebar-link"><i class="bi bi-file-text me-2"></i>Setting up negative marking</a>
+          <a href="/help" class="sidebar-link"><i class="bi bi-file-text me-2"></i>Importing questions from Excel</a>
+          <a href="/help" class="sidebar-link"><i class="bi bi-file-text me-2"></i>Publishing results to candidates</a>
+          <a href="/help" class="sidebar-link"><i class="bi bi-file-text me-2"></i>Setting up AI proctoring</a>
+          <a href="/api-docs" class="sidebar-link"><i class="bi bi-file-text me-2"></i>API authentication guide</a>
+        </div>
+        <div class="border rounded-3 p-4" style="background:linear-gradient(135deg,var(--navy),#111b47);">
+          <h6 class="fw-bold mb-2 text-white">Need live help?</h6>
+          <p class="small mb-3" style="color:#94a3b8;">Our support team is online Mon–Sat, 9 AM to 9 PM IST.</p>
+          <a href="/contact" class="btn btn-primary btn-sm w-100 mb-2">Contact Support</a>
+          <a href="/help" class="btn btn-outline-light btn-sm w-100">Help Centre</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<%- include('../templates/footer') %>

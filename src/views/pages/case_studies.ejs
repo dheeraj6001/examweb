@@ -1,0 +1,205 @@
+<%- include('../templates/header') %>
+
+<style>
+.cs-card { border-radius:14px; border:1px solid #e2e8f0; overflow:hidden; background:#fff; transition:.2s; height:100%; }
+.cs-card:hover { box-shadow:0 12px 40px rgba(0,0,0,.09); transform:translateY(-4px); }
+.cs-card-img { height:200px; object-fit:cover; width:100%; }
+.cs-tag { font-size:.72rem; font-weight:700; padding:3px 12px; border-radius:20px; }
+.stat-row { background:linear-gradient(135deg,#0b1437,#111b47); border-radius:12px; padding:32px; }
+.stat-item .num { font-size:2.2rem; font-weight:800; color:#fff; line-height:1; }
+.stat-item .lbl { font-size:.8rem; color:#94a3b8; margin-top:4px; }
+.quote-block { border-left:4px solid #1a56db; background:#f8faff; border-radius:0 12px 12px 0; padding:20px 24px; }
+</style>
+
+<!-- Hero -->
+<section class="page-hero text-center">
+  <div class="container py-3">
+    <div class="badge mb-3 px-3 py-2" style="background:rgba(26,86,219,.2);color:#93c5fd;font-size:.8rem;">Real Results · Real Organisations</div>
+    <h1 class="display-5 fw-bold text-white mb-3">Customer Success Stories</h1>
+    <p class="lead text-white opacity-75" style="max-width:580px;margin:0 auto;">See how 3,500+ institutions use ExamRankers to run faster, fairer, and more scalable assessments.</p>
+  </div>
+</section>
+
+<!-- Stats bar -->
+<section class="py-4" style="background:#1a56db;">
+  <div class="container">
+    <div class="row g-3 text-center text-white">
+      <div class="col-6 col-md-3"><div class="fw-bold" style="font-size:1.8rem;">3,500+</div><div style="font-size:.8rem;opacity:.8;">Organisations</div></div>
+      <div class="col-6 col-md-3"><div class="fw-bold" style="font-size:1.8rem;">10M+</div><div style="font-size:.8rem;opacity:.8;">Exams Conducted</div></div>
+      <div class="col-6 col-md-3"><div class="fw-bold" style="font-size:1.8rem;">50M+</div><div style="font-size:.8rem;opacity:.8;">Candidates Served</div></div>
+      <div class="col-6 col-md-3"><div class="fw-bold" style="font-size:1.8rem;">99.9%</div><div style="font-size:.8rem;opacity:.8;">Avg. Uptime</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured case study -->
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=80" class="img-fluid rounded-3 shadow" alt="TopRanker">
+      </div>
+      <div class="col-lg-6">
+        <span class="badge mb-3 px-3 py-2" style="background:#eff6ff;color:#1a56db;font-size:.78rem;">FEATURED · COACHING INSTITUTE</span>
+        <h2 class="fw-bold mb-3" style="color:#0b1437;">How TopRanker Coaching ran 50,000 JEE mock tests with zero downtime</h2>
+        <p class="text-muted mb-4">India's largest online JEE preparation programme needed to run full-length mock tests for 50,000 students simultaneously. Their home-built system crashed at 8,000 users. ExamRankers changed everything.</p>
+        <div class="row g-3 mb-4">
+          <div class="col-6"><div class="stat-row text-center py-3"><div class="fw-bold text-white" style="font-size:2.2rem;">78%</div><div style="font-size:.8rem;color:#94a3b8;">Reduction in eval time</div></div></div>
+          <div class="col-6"><div class="stat-row text-center py-3"><div class="fw-bold text-white" style="font-size:2.2rem;">2 min</div><div style="font-size:.8rem;color:#94a3b8;">Result publication time</div></div></div>
+          <div class="col-6"><div class="stat-row text-center py-3"><div class="fw-bold text-white" style="font-size:2.2rem;">94%</div><div style="font-size:.8rem;color:#94a3b8;">Drop in tech complaints</div></div></div>
+          <div class="col-6"><div class="stat-row text-center py-3"><div class="fw-bold text-white" style="font-size:2.2rem;">40%</div><div style="font-size:.8rem;color:#94a3b8;">Cut in time-to-hire</div></div></div>
+        </div>
+        <div class="quote-block mb-4">
+          <p class="mb-1 fst-italic text-muted">"JEE mock tests for 50,000 students with zero downtime. Rank lists published within seconds of exam end. Rock solid."</p>
+          <strong style="font-size:.85rem;color:#0b1437;">Priya Nair</strong> <span class="text-muted small">· Director, EduVision Academy</span>
+        </div>
+        <a href="/contact" class="btn btn-primary px-4">Get Similar Results →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Case study cards -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-2" style="color:#0b1437;">More Success Stories</h2>
+    <p class="text-center text-muted mb-5">Across education, enterprise, and government sectors.</p>
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4">
+        <div class="cs-card">
+          <img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?w=600&q=80" class="cs-card-img" alt="">
+          <div class="p-4">
+            <span class="cs-tag mb-3 d-inline-block" style="background:#eff6ff;color:#1a56db;">University</span>
+            <h5 class="fw-bold mb-2" style="color:#0b1437;font-size:.95rem;line-height:1.4;">NIT Surat cuts evaluation time by 78% with auto-marking</h5>
+            <p class="text-muted small mb-3">The Controller of Exams faced a growing backlog of end-semester scripts. Auto-marking deployment reduced faculty workload by 200+ hours per semester while improving consistency.</p>
+            <div class="row g-2 mb-3">
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">200+</div><div class="text-muted" style="font-size:.66rem;">Faculty hours saved/semester</div></div>
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">78%</div><div class="text-muted" style="font-size:.66rem;">Eval time reduction</div></div>
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">0</div><div class="text-muted" style="font-size:.66rem;">Student grievances re: marking</div></div>
+            </div>
+            <div class="quote-block">
+              <p class="mb-1 fst-italic" style="font-size:.8rem;color:#475569;">"The auto-marking engine is clean, fast, and the faculty trust it."</p>
+              <span style="font-size:.74rem;color:#0b1437;font-weight:600;">Dr. Rajesh Sharma · Controller of Exams</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="cs-card">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" class="cs-card-img" alt="">
+          <div class="p-4">
+            <span class="cs-tag mb-3 d-inline-block" style="background:#f0fdf4;color:#16a34a;">Corporate L&D</span>
+            <h5 class="fw-bold mb-2" style="color:#0b1437;font-size:.95rem;line-height:1.4;">GlobalEdge cuts time-to-hire by 40% with aptitude screening</h5>
+            <p class="text-muted small mb-3">GlobalEdge's HR team was drowning in 2,000+ applications per week. Online aptitude tests with auto-scoring reduced screening time from 3 weeks to 4 days.</p>
+            <div class="row g-2 mb-3">
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">40%</div><div class="text-muted" style="font-size:.66rem;">Faster time-to-hire</div></div>
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">2,000+</div><div class="text-muted" style="font-size:.66rem;">Applicants screened/week</div></div>
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">94%</div><div class="text-muted" style="font-size:.66rem;">Reduction in manual screening</div></div>
+            </div>
+            <div class="quote-block">
+              <p class="mb-1 fst-italic" style="font-size:.8rem;color:#475569;">"HR team screens 2,000+ applicants a week. Time-to-hire cut by 40%."</p>
+              <span style="font-size:.74rem;color:#0b1437;font-weight:600;">Mohit Agarwal · Talent Head, GlobalEdge</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="cs-card">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80" class="cs-card-img" alt="">
+          <div class="p-4">
+            <span class="cs-tag mb-3 d-inline-block" style="background:#faf5ff;color:#7c3aed;">Certification Body</span>
+            <h5 class="fw-bold mb-2" style="color:#0b1437;font-size:.95rem;line-height:1.4;">SkillBridge replaces paper-based certification with digital blind marking</h5>
+            <p class="text-muted small mb-3">Blind marking with double moderation replaced months of paper handling. The audit trail now satisfies their external accreditation requirements.</p>
+            <div class="row g-2 mb-3">
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">3 mo</div><div class="text-muted" style="font-size:.66rem;">Admin work eliminated</div></div>
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">100%</div><div class="text-muted" style="font-size:.66rem;">Audit-ready docs</div></div>
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">2x</div><div class="text-muted" style="font-size:.66rem;">Moderation throughput</div></div>
+            </div>
+            <div class="quote-block">
+              <p class="mb-1 fst-italic" style="font-size:.8rem;color:#475569;">"Blind marking with double moderation replaced months of manual paper handling."</p>
+              <span style="font-size:.74rem;color:#0b1437;font-weight:600;">Amit Verma · Head of Certification, SkillBridge</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="cs-card">
+          <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=600&q=80" class="cs-card-img" alt="">
+          <div class="p-4">
+            <span class="cs-tag mb-3 d-inline-block" style="background:#fff7ed;color:#ea580c;">Coaching Institute</span>
+            <h5 class="fw-bold mb-2" style="color:#0b1437;font-size:.95rem;line-height:1.4;">TopRanker Coaching goes white-label — students see their brand everywhere</h5>
+            <p class="text-muted small mb-3">White-label portal with custom domain deployed in under 4 hours. Parents and students now associate the polished exam experience with the TopRanker brand.</p>
+            <div class="row g-2 mb-3">
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">4 hrs</div><div class="text-muted" style="font-size:.66rem;">Setup time</div></div>
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">31%</div><div class="text-muted" style="font-size:.66rem;">Rise in satisfaction</div></div>
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">Zero</div><div class="text-muted" style="font-size:.66rem;">Branding visible</div></div>
+            </div>
+            <div class="quote-block">
+              <p class="mb-1 fst-italic" style="font-size:.8rem;color:#475569;">"White-label feature is fantastic. Works exactly as configured."</p>
+              <span style="font-size:.74rem;color:#0b1437;font-weight:600;">Sunita Gupta · CEO, TopRanker Coaching</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="cs-card">
+          <img src="https://images.unsplash.com/photo-1589330273594-fade1ee91647?w=600&q=80" class="cs-card-img" alt="">
+          <div class="p-4">
+            <span class="cs-tag mb-3 d-inline-block" style="background:#fdf2f8;color:#be185d;">School / College</span>
+            <h5 class="fw-bold mb-2" style="color:#0b1437;font-size:.95rem;line-height:1.4;">Greenfield College goes paperless in 2 weeks — auto certificates delight students</h5>
+            <p class="text-muted small mb-3">What used to take 3 weeks of printing and dispatching now happens in 60 seconds. QR-verified digital certificates have become a talking point for prospective students.</p>
+            <div class="row g-2 mb-3">
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.75rem;">3wk→60s</div><div class="text-muted" style="font-size:.66rem;">Certificate turnaround</div></div>
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">4,000</div><div class="text-muted" style="font-size:.66rem;">Certs issued/cycle</div></div>
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">Zero</div><div class="text-muted" style="font-size:.66rem;">Forgery incidents</div></div>
+            </div>
+            <div class="quote-block">
+              <p class="mb-1 fst-italic" style="font-size:.8rem;color:#475569;">"Auto certificates with QR verification have impressed students and employers."</p>
+              <span style="font-size:.74rem;color:#0b1437;font-weight:600;">Kavitha Rajan · Principal, Greenfield College</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="cs-card">
+          <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=600&q=80" class="cs-card-img" alt="">
+          <div class="p-4">
+            <span class="cs-tag mb-3 d-inline-block" style="background:#eff6ff;color:#1a56db;">EdTech Platform</span>
+            <h5 class="fw-bold mb-2" style="color:#0b1437;font-size:.95rem;line-height:1.4;">EduVision scales to 1 lakh online learners with ExamRankers infrastructure</h5>
+            <p class="text-muted small mb-3">EduVision needed a platform that could handle spiky demand around competitive exam seasons. Auto-scaling and offline sync solved their rural connectivity challenge.</p>
+            <div class="row g-2 mb-3">
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">1L+</div><div class="text-muted" style="font-size:.66rem;">Learners on platform</div></div>
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">99.97%</div><div class="text-muted" style="font-size:.66rem;">Uptime during peak</div></div>
+              <div class="col-4 text-center"><div class="fw-bold text-primary" style="font-size:.95rem;">60%</div><div class="text-muted" style="font-size:.66rem;">Rural via offline mode</div></div>
+            </div>
+            <div class="quote-block">
+              <p class="mb-1 fst-italic" style="font-size:.8rem;color:#475569;">"Zero downtime, instant results. The platform never lets us down."</p>
+              <span style="font-size:.74rem;color:#0b1437;font-weight:600;">Priya Nair · Director, EduVision Academy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 text-center" style="background:linear-gradient(135deg,#0b1437,#111b47);">
+  <div class="container">
+    <h2 class="fw-bold text-white mb-3">Your organisation could be next</h2>
+    <p class="mb-4" style="color:#94a3b8;">Talk to our team and see how ExamRankers fits your specific use case.</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a href="/contact" class="btn btn-primary btn-lg px-5">Book a Free Demo</a>
+      <a href="/pricing" class="btn btn-outline-light btn-lg px-5">View Pricing</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../templates/footer') %>

@@ -1,0 +1,181 @@
+<%- include('../templates/header') %>
+
+<style>
+:root{--navy:#0b1437;--blue:#1a56db;--green:#16a34a;--purple:#7c3aed;--orange:#ea580c;}
+.analytics-hero{background:linear-gradient(135deg,var(--navy),#111b47);padding:90px 0 60px;overflow:hidden;}
+.chart-card{background:#fff;border-radius:14px;padding:24px;border:1px solid #e2e8f0;}
+.feat-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:26px;height:100%;transition:.18s;}
+.feat-card:hover{box-shadow:0 10px 36px rgba(0,0,0,.08);transform:translateY(-4px);}
+.feat-icon{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:16px;}
+.cmp th{background:#f8fafc;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#64748b;padding:12px 18px;}
+.cmp td{padding:12px 18px;vertical-align:middle;font-size:.88rem;}
+.chk{color:var(--green);}
+.crs{color:#cbd5e1;}
+.quote-card{background:#f8faff;border-radius:14px;padding:36px;border:1px solid #dbeafe;}
+</style>
+
+<section class="analytics-hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <span class="badge mb-3 px-3 py-2" style="background:rgba(26,86,219,.25);color:#93c5fd;font-size:.78rem;"><i class="bi bi-bar-chart-fill me-1"></i>Analytics & Reports</span>
+        <h1 class="display-5 fw-bold text-white mb-3">Know your results in 90 seconds. Not 90 hours.</h1>
+        <p class="lead mb-4" style="color:#94a3b8;">Rank lists, topic heatmaps, evaluator performance, and predictive insights — published the instant your exam closes.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="/contact" class="btn btn-primary btn-lg px-5">Book a Free Demo</a>
+          <a href="/pricing" class="btn btn-outline-light btn-lg px-4">View Pricing</a>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="chart-card shadow-lg">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div><h6 class="fw-bold mb-0" style="color:var(--navy);">JEE Mock #12 — Live Dashboard</h6><span style="font-size:.75rem;color:#94a3b8;">2,847 candidates · Updated 90 seconds after close</span></div>
+            <span class="badge" style="background:#f0fdf4;color:#16a34a;font-size:.72rem;"><i class="bi bi-check-circle-fill me-1"></i>Published</span>
+          </div>
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-sm-3"><div class="p-3 rounded-3 text-center" style="background:#eff6ff;"><div class="fw-bold" style="color:var(--blue);font-size:1.4rem;">2,847</div><div style="font-size:.72rem;color:#64748b;">Total Candidates</div></div></div>
+            <div class="col-6 col-sm-3"><div class="p-3 rounded-3 text-center" style="background:#f0fdf4;"><div class="fw-bold" style="color:var(--green);font-size:1.4rem;">68.4%</div><div style="font-size:.72rem;color:#64748b;">Pass Rate</div></div></div>
+            <div class="col-6 col-sm-3"><div class="p-3 rounded-3 text-center" style="background:#faf5ff;"><div class="fw-bold" style="color:var(--purple);font-size:1.4rem;">61.2</div><div style="font-size:.72rem;color:#64748b;">Avg. Score</div></div></div>
+            <div class="col-6 col-sm-3"><div class="p-3 rounded-3 text-center" style="background:#fff7ed;"><div class="fw-bold" style="color:var(--orange);font-size:1.4rem;">94.2</div><div style="font-size:.72rem;color:#64748b;">Top Score</div></div></div>
+          </div>
+          <div class="mb-2" style="font-size:.72rem;color:#64748b;">Score distribution — 2,847 candidates</div>
+          <div class="d-flex align-items-end gap-1" style="height:60px;">
+            <div style="flex:1;background:#dbeafe;border-radius:2px 2px 0 0;height:20%;"></div>
+            <div style="flex:1;background:#93c5fd;border-radius:2px 2px 0 0;height:35%;"></div>
+            <div style="flex:1;background:#60a5fa;border-radius:2px 2px 0 0;height:55%;"></div>
+            <div style="flex:1;background:#3b82f6;border-radius:2px 2px 0 0;height:80%;"></div>
+            <div style="flex:1;background:#1a56db;border-radius:2px 2px 0 0;height:100%;"></div>
+            <div style="flex:1;background:#1a56db;border-radius:2px 2px 0 0;height:90%;"></div>
+            <div style="flex:1;background:#3b82f6;border-radius:2px 2px 0 0;height:72%;"></div>
+            <div style="flex:1;background:#60a5fa;border-radius:2px 2px 0 0;height:48%;"></div>
+            <div style="flex:1;background:#93c5fd;border-radius:2px 2px 0 0;height:28%;"></div>
+            <div style="flex:1;background:#bfdbfe;border-radius:2px 2px 0 0;height:14%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5"><h2 class="fw-bold mb-2" style="color:var(--navy);">Every insight your team needs</h2><p class="text-muted">From individual scorecards to cohort trends — all in one place.</p></div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4"><div class="feat-card"><div class="feat-icon" style="background:#eff6ff;color:var(--blue);"><i class="bi bi-list-ol"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Instant Rank Lists</h6><p class="text-muted mb-0" style="font-size:.87rem;">Rank lists generated within 90 seconds of exam close. Sort by total score, section score, or percentile. Export to Excel in one click.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="feat-card"><div class="feat-icon" style="background:#f0fdf4;color:var(--green);"><i class="bi bi-file-person-fill"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Individual Score Cards</h6><p class="text-muted mb-0" style="font-size:.87rem;">Each candidate gets a personalised PDF scorecard with section-wise breakdown, percentile, and question-level feedback if enabled.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="feat-card"><div class="feat-icon" style="background:#fff7ed;color:var(--orange);"><i class="bi bi-bar-chart-steps"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Topic Performance Heatmap</h6><p class="text-muted mb-0" style="font-size:.87rem;">Colour-coded breakdown of average performance per chapter across the entire cohort. Red topics = where to focus your next teaching cycle.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="feat-card"><div class="feat-icon" style="background:#faf5ff;color:var(--purple);"><i class="bi bi-clock-history"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Time-per-Question Analysis</h6><p class="text-muted mb-0" style="font-size:.87rem;">See how long candidates spent on each question. Identify time-sink questions that need rewording or difficulty adjustment.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="feat-card"><div class="feat-icon" style="background:#f0fdfa;color:#0d9488;"><i class="bi bi-graph-up"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Cohort Trend Analysis</h6><p class="text-muted mb-0" style="font-size:.87rem;">Track performance trends across multiple exam series. Measure improvement, identify patterns, and validate your teaching interventions.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="feat-card"><div class="feat-icon" style="background:#fdf2f8;color:#be185d;"><i class="bi bi-calculator"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Percentile & Z-Score Reports</h6><p class="text-muted mb-0" style="font-size:.87rem;">Normalised scoring for competitive exam contexts. Percentile ranks, z-scores, and normalised marks for mixed-difficulty papers.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="feat-card"><div class="feat-icon" style="background:#eff6ff;color:var(--blue);"><i class="bi bi-person-workspace"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Evaluator Performance Tracking</h6><p class="text-muted mb-0" style="font-size:.87rem;">Marks awarded per evaluator, average marking time, and inter-rater reliability coefficient. Identify and resolve marking inconsistencies.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="feat-card"><div class="feat-icon" style="background:#fee2e2;color:#dc2626;"><i class="bi bi-camera-video-fill"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Proctoring Summary</h6><p class="text-muted mb-0" style="font-size:.87rem;">Flags per candidate sorted by severity — prioritise manual review efficiently. Exportable as PDF for disciplinary records.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="feat-card"><div class="feat-icon" style="background:#f8fafc;color:var(--navy);"><i class="bi bi-file-earmark-bar-graph-fill"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Custom Report Builder</h6><p class="text-muted mb-0" style="font-size:.87rem;">Build your own report template. Schedule exports to your email or SFTP automatically after every exam.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="chart-card shadow-sm">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div><h6 class="fw-bold mb-0" style="color:var(--navy);">Topic Performance Heatmap</h6><span style="font-size:.75rem;color:#94a3b8;">JEE Main Mock #12 · 2,847 candidates</span></div>
+            <span class="badge" style="background:#eff6ff;color:var(--blue);font-size:.72rem;">Auto-generated</span>
+          </div>
+          <div class="d-flex align-items-center gap-3 mb-2"><span style="width:130px;font-size:.8rem;color:#374151;flex-shrink:0;">Kinematics</span><div style="flex:1;background:#f1f5f9;border-radius:6px;height:22px;overflow:hidden;"><div style="width:82%;height:100%;background:#16a34a;border-radius:6px;"></div></div><span style="width:38px;text-align:right;font-size:.8rem;font-weight:700;color:#16a34a;">82%</span></div>
+          <div class="d-flex align-items-center gap-3 mb-2"><span style="width:130px;font-size:.8rem;color:#374151;flex-shrink:0;">Thermodynamics</span><div style="flex:1;background:#f1f5f9;border-radius:6px;height:22px;overflow:hidden;"><div style="width:54%;height:100%;background:#f59e0b;border-radius:6px;"></div></div><span style="width:38px;text-align:right;font-size:.8rem;font-weight:700;color:#f59e0b;">54%</span></div>
+          <div class="d-flex align-items-center gap-3 mb-2"><span style="width:130px;font-size:.8rem;color:#374151;flex-shrink:0;">Electrostatics</span><div style="flex:1;background:#f1f5f9;border-radius:6px;height:22px;overflow:hidden;"><div style="width:61%;height:100%;background:#f59e0b;border-radius:6px;"></div></div><span style="width:38px;text-align:right;font-size:.8rem;font-weight:700;color:#f59e0b;">61%</span></div>
+          <div class="d-flex align-items-center gap-3 mb-2"><span style="width:130px;font-size:.8rem;color:#374151;flex-shrink:0;">Organic Chemistry</span><div style="flex:1;background:#f1f5f9;border-radius:6px;height:22px;overflow:hidden;"><div style="width:48%;height:100%;background:#ef4444;border-radius:6px;"></div></div><span style="width:38px;text-align:right;font-size:.8rem;font-weight:700;color:#ef4444;">48%</span></div>
+          <div class="d-flex align-items-center gap-3 mb-2"><span style="width:130px;font-size:.8rem;color:#374151;flex-shrink:0;">Inorganic Chem.</span><div style="flex:1;background:#f1f5f9;border-radius:6px;height:22px;overflow:hidden;"><div style="width:70%;height:100%;background:#16a34a;border-radius:6px;"></div></div><span style="width:38px;text-align:right;font-size:.8rem;font-weight:700;color:#16a34a;">70%</span></div>
+          <div class="d-flex align-items-center gap-3 mb-2"><span style="width:130px;font-size:.8rem;color:#374151;flex-shrink:0;">Integration</span><div style="flex:1;background:#f1f5f9;border-radius:6px;height:22px;overflow:hidden;"><div style="width:43%;height:100%;background:#ef4444;border-radius:6px;"></div></div><span style="width:38px;text-align:right;font-size:.8rem;font-weight:700;color:#ef4444;">43%</span></div>
+          <div class="d-flex align-items-center gap-3 mb-2"><span style="width:130px;font-size:.8rem;color:#374151;flex-shrink:0;">Probability</span><div style="flex:1;background:#f1f5f9;border-radius:6px;height:22px;overflow:hidden;"><div style="width:67%;height:100%;background:#16a34a;border-radius:6px;"></div></div><span style="width:38px;text-align:right;font-size:.8rem;font-weight:700;color:#16a34a;">67%</span></div>
+          <div class="d-flex align-items-center gap-3 mb-2"><span style="width:130px;font-size:.8rem;color:#374151;flex-shrink:0;">Coordinate Geo.</span><div style="flex:1;background:#f1f5f9;border-radius:6px;height:22px;overflow:hidden;"><div style="width:55%;height:100%;background:#f59e0b;border-radius:6px;"></div></div><span style="width:38px;text-align:right;font-size:.8rem;font-weight:700;color:#f59e0b;">55%</span></div>
+          <div class="d-flex gap-3 mt-4 pt-3 border-top">
+            <span style="font-size:.72rem;"><span style="display:inline-block;width:10px;height:10px;background:#16a34a;border-radius:2px;margin-right:4px;"></span>Strong (≥70%)</span>
+            <span style="font-size:.72rem;"><span style="display:inline-block;width:10px;height:10px;background:#f59e0b;border-radius:2px;margin-right:4px;"></span>Moderate (55–69%)</span>
+            <span style="font-size:.72rem;"><span style="display:inline-block;width:10px;height:10px;background:#ef4444;border-radius:2px;margin-right:4px;"></span>Weak (&lt;55%)</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <span class="badge mb-2 px-3 py-2" style="background:#eff6ff;color:var(--blue);font-size:.78rem;">Topic Heatmap</span>
+        <h2 class="fw-bold mb-3" style="color:var(--navy);">Know exactly where your students are struggling</h2>
+        <p class="text-muted mb-4">The topic heatmap gives you a colour-coded breakdown of average performance per chapter across the entire cohort. Red topics tell you where to focus your next teaching cycle.</p>
+        <ul class="list-unstyled">
+          <li class="d-flex gap-2 mb-2" style="font-size:.9rem;color:#374151;"><i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:var(--green);"></i>Refreshed within 90 seconds of exam close</li>
+          <li class="d-flex gap-2 mb-2" style="font-size:.9rem;color:#374151;"><i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:var(--green);"></i>Drill down from subject → chapter → individual question</li>
+          <li class="d-flex gap-2 mb-2" style="font-size:.9rem;color:#374151;"><i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:var(--green);"></i>Compare across multiple exam series to track improvement</li>
+          <li class="d-flex gap-2 mb-2" style="font-size:.9rem;color:#374151;"><i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:var(--green);"></i>Export as PDF to share with teaching staff in one click</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5"><h2 class="fw-bold mb-2" style="color:var(--navy);">Your data, your way</h2><p class="text-muted" style="max-width:520px;margin:.75rem auto 0;">Export to any format, schedule automated reports, or push data directly into your existing systems.</p></div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-6 col-lg-4"><div class="feat-card"><div class="feat-icon" style="background:#f0fdf4;color:var(--green);"><i class="bi bi-file-earmark-spreadsheet-fill"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Excel / CSV Export</h6><p class="text-muted mb-0" style="font-size:.87rem;">Download any report as a formatted Excel workbook or raw CSV. Compatible with Google Sheets, Power BI, and Tableau.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="feat-card"><div class="feat-icon" style="background:#fee2e2;color:#dc2626;"><i class="bi bi-file-earmark-pdf-fill"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">PDF Reports</h6><p class="text-muted mb-0" style="font-size:.87rem;">Branded PDF scorecards and rank lists. Ideal for sharing with parents, HR teams, or accreditation bodies.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="feat-card"><div class="feat-icon" style="background:#eff6ff;color:var(--blue);"><i class="bi bi-envelope-at-fill"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Scheduled Email Reports</h6><p class="text-muted mb-0" style="font-size:.87rem;">Set up automatic weekly or post-exam report delivery to faculty, coordinators, or leadership — no manual steps.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="feat-card"><div class="feat-icon" style="background:#faf5ff;color:var(--purple);"><i class="bi bi-code-slash"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">REST API Access</h6><p class="text-muted mb-0" style="font-size:.87rem;">Pull any analytics data programmatically. Push scores into your LMS, HRMS, or data warehouse via webhook or API.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="feat-card"><div class="feat-icon" style="background:#fff7ed;color:var(--orange);"><i class="bi bi-database-fill-gear"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Bulk Script Export</h6><p class="text-muted mb-0" style="font-size:.87rem;">Download all candidate answer scripts as a structured zip — full audit trail for NAAC, RTI, or legal requirements.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="feat-card"><div class="feat-icon" style="background:#f0fdfa;color:#0d9488;"><i class="bi bi-graph-up-arrow"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Power BI / Tableau Ready</h6><p class="text-muted mb-0" style="font-size:.87rem;">Export structured datasets that drop directly into Power BI or Tableau dashboards with zero transformation needed.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-2" style="color:var(--navy);">Analytics by plan</h2>
+    <p class="text-center text-muted mb-5">More depth as you scale.</p>
+    <div class="table-responsive rounded-3 border shadow-sm">
+      <table class="table cmp mb-0 bg-white">
+        <thead><tr><th style="width:44%;">Feature</th><th class="text-center">Starter</th><th class="text-center" style="background:#eff6ff;">Professional</th><th class="text-center">Enterprise</th></tr></thead>
+        <tbody>
+          <tr><td class="text-muted">Rank list & score reports</td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">Individual score cards</td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">CSV & PDF export</td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">Topic-wise heatmap</td><td class="text-center"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">Time-per-question analysis</td><td class="text-center"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">Cohort trend analysis</td><td class="text-center"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">Percentile & Z-score reports</td><td class="text-center"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">Scheduled email reports</td><td class="text-center"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">Power BI / Tableau export</td><td class="text-center"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">Custom report templates</td><td class="text-center"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">Dedicated analytics account manager</td><td class="text-center"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="text-center mt-4"><a href="/pricing" class="btn btn-outline-primary px-4">See full pricing →</a></div>
+  </div>
+</section>
+
+<section class="py-5 bg-light">
+  <div class="container" style="max-width:800px;">
+    <div class="quote-card">
+      <i class="bi bi-quote fs-1 mb-3 d-block" style="color:var(--blue);opacity:.35;"></i>
+      <p class="fs-5 fst-italic text-muted mb-4">"The topic heatmap alone changed how we plan our teaching calendar. We can see within 90 seconds which chapters the entire cohort struggled with and adjust next week's revision accordingly. No other platform gives us that speed."</p>
+      <div class="d-flex align-items-center gap-3">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;">P</div>
+        <div><strong style="color:var(--navy);">Priya Nair</strong><div class="text-muted small">Director, EduVision Academy</div></div>
+        <div class="ms-auto"><i class="bi bi-star-fill" style="color:#f59e0b;"></i><i class="bi bi-star-fill" style="color:#f59e0b;"></i><i class="bi bi-star-fill" style="color:#f59e0b;"></i><i class="bi bi-star-fill" style="color:#f59e0b;"></i><i class="bi bi-star-fill" style="color:#f59e0b;"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 text-center" style="background:linear-gradient(135deg,var(--navy),#111b47);">
+  <div class="container">
+    <h2 class="fw-bold text-white mb-3">See your exam data come alive</h2>
+    <p class="mb-4" style="color:#94a3b8;max-width:480px;margin:0 auto 1.5rem;">Book a free 30-minute demo and we'll walk you through the analytics dashboard with your use case in mind.</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a href="/contact" class="btn btn-primary btn-lg px-5">Book a Free Demo</a>
+      <a href="/pricing" class="btn btn-outline-light btn-lg px-4">View Pricing</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../templates/footer') %>

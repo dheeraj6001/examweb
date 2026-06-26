@@ -1,0 +1,185 @@
+<%- include('../templates/header') %>
+
+<style>
+:root{--navy:#0b1437;--blue:#1a56db;--green:#16a34a;--red:#dc2626;--orange:#ea580c;--purple:#7c3aed;}
+.live-hero{background:linear-gradient(135deg,var(--navy),#111b47);padding:90px 0 0;overflow:hidden;}
+.live-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:30px;background:rgba(74,222,128,.15);color:#4ade80;font-size:.78rem;font-weight:700;border:1px solid rgba(74,222,128,.3);}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.exam-mock{background:#0f172a;border-radius:16px 16px 0 0;box-shadow:0 -10px 60px rgba(0,0,0,.4);overflow:hidden;}
+.exam-topbar{background:#1e293b;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.timer-badge{background:rgba(239,68,68,.2);color:#f87171;border-radius:8px;padding:6px 14px;font-family:monospace;font-size:.9rem;font-weight:700;}
+.feat-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:26px;height:100%;transition:.18s;}
+.feat-card:hover{box-shadow:0 10px 36px rgba(0,0,0,.08);transform:translateY(-4px);}
+.feat-icon{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:16px;}
+.tl-item{display:flex;gap:16px;margin-bottom:24px;}
+.tl-dot{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.cmp th{background:#f8fafc;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#64748b;padding:12px 18px;}
+.cmp td{padding:12px 18px;vertical-align:middle;font-size:.88rem;}
+.chk{color:var(--green);}
+.crs{color:#cbd5e1;}
+</style>
+
+<section class="live-hero">
+  <div class="container">
+    <div class="row align-items-end g-5">
+      <div class="col-lg-5 pb-5">
+        <div class="live-badge mb-3"><span class="live-dot"></span>Live Exams</div>
+        <h1 class="display-5 fw-bold text-white mb-3">50,000 candidates. One platform. Zero crashes.</h1>
+        <p class="lead mb-4" style="color:#94a3b8;">Real-time delivery, AI proctoring, and instant rank lists — all on a platform with 99.99% uptime SLA.</p>
+        <div class="d-flex gap-3 flex-wrap mb-4">
+          <a href="/contact" class="btn btn-primary btn-lg px-5">Start Free Trial</a>
+          <a href="/contact" class="btn btn-outline-light btn-lg px-4">Book a Demo</a>
+        </div>
+        <div class="d-flex gap-4 flex-wrap">
+          <div><div class="fw-bold text-white" style="font-size:1.05rem;">1 lakh+</div><div style="font-size:.74rem;color:#64748b;">Concurrent candidates handled</div></div>
+          <div><div class="fw-bold text-white" style="font-size:1.05rem;">99.99%</div><div style="font-size:.74rem;color:#64748b;">Uptime SLA</div></div>
+          <div><div class="fw-bold text-white" style="font-size:1.05rem;">30 sec</div><div style="font-size:.74rem;color:#64748b;">Auto-save interval</div></div>
+        </div>
+      </div>
+      <div class="col-lg-7 d-none d-lg-block">
+        <div class="exam-mock">
+          <div class="exam-topbar">
+            <div>
+              <div style="color:#fff;font-size:.82rem;font-weight:700;">JEE Main Mock #12</div>
+              <div style="font-size:.7rem;color:#64748b;">Physics · Section 1 · Question 14 of 30</div>
+            </div>
+            <div class="timer-badge">47:22</div>
+            <div style="font-size:.72rem;color:#4ade80;display:flex;align-items:center;gap:5px;"><span class="live-dot"></span>Auto-saved</div>
+          </div>
+          <div style="padding:20px;display:flex;gap:16px;">
+            <div style="flex:1;">
+              <div style="font-size:.7rem;color:#64748b;margin-bottom:8px;font-weight:600;">QUESTION 14 · 4 MARKS</div>
+              <div style="color:#e2e8f0;font-size:.88rem;line-height:1.7;margin-bottom:16px;">A particle moves in a circle of radius R with constant speed v. The magnitude of the change in velocity when the particle moves through an angle of 60° is:</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="padding:10px 14px;border:1px solid #334155;border-radius:8px;color:#94a3b8;font-size:.82rem;cursor:pointer;">A) &nbsp;&nbsp; v</div>
+                <div style="padding:10px 14px;border:2px solid var(--blue);border-radius:8px;background:rgba(26,86,219,.15);color:#93c5fd;font-size:.82rem;font-weight:600;">B) &nbsp;&nbsp; v√3 &nbsp;<span style="font-size:.68rem;color:#60a5fa;">(selected)</span></div>
+                <div style="padding:10px 14px;border:1px solid #334155;border-radius:8px;color:#94a3b8;font-size:.82rem;cursor:pointer;">C) &nbsp;&nbsp; 2v</div>
+                <div style="padding:10px 14px;border:1px solid #334155;border-radius:8px;color:#94a3b8;font-size:.82rem;cursor:pointer;">D) &nbsp;&nbsp; v√2</div>
+              </div>
+            </div>
+            <div style="width:100px;flex-shrink:0;">
+              <div style="font-size:.68rem;color:#64748b;margin-bottom:6px;font-weight:600;">QUESTION MAP</div>
+              <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:3px;">
+                <% for(let i=1; i<=30; i++) { %>
+                <div style="width:16px;height:16px;border-radius:3px;background:<%= i<14 ? '#16a34a' : (i===14 ? '#1a56db' : '#334155') %>;font-size:.55rem;display:flex;align-items:center;justify-content:center;color:#fff;"><%= i %></div>
+                <% } %>
+              </div>
+            </div>
+          </div>
+          <div style="background:#1e293b;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;">
+            <button style="font-size:.72rem;padding:5px 12px;background:#334155;border:none;color:#94a3b8;border-radius:6px;cursor:pointer;">← Previous</button>
+            <div style="font-size:.7rem;color:#64748b;">13 answered · 1 marked for review · 16 not visited</div>
+            <button style="font-size:.72rem;padding:5px 14px;background:var(--blue);border:none;color:#fff;border-radius:6px;font-weight:600;cursor:pointer;">Save & Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="background:var(--blue);padding:28px 0;">
+  <div class="container">
+    <div class="row g-3 text-center text-white">
+      <div class="col-6 col-md-3"><div style="font-size:2rem;font-weight:800;line-height:1;">1L+</div><div style="font-size:.8rem;color:#bfdbfe;">Concurrent candidates</div></div>
+      <div class="col-6 col-md-3"><div style="font-size:2rem;font-weight:800;line-height:1;">99.99%</div><div style="font-size:.8rem;color:#bfdbfe;">Uptime SLA</div></div>
+      <div class="col-6 col-md-3"><div style="font-size:2rem;font-weight:800;line-height:1;">30 sec</div><div style="font-size:.8rem;color:#bfdbfe;">Auto-save interval</div></div>
+      <div class="col-6 col-md-3"><div style="font-size:2rem;font-weight:800;line-height:1;">90 sec</div><div style="font-size:.8rem;color:#bfdbfe;">Result to rank list</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5"><h2 class="fw-bold mb-2" style="color:var(--navy);">Everything your live exam demands</h2></div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3"><div class="feat-card"><div class="feat-icon" style="background:#eff6ff;color:var(--blue);"><i class="bi bi-shield-check"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Browser Lockdown</h6><p class="text-muted mb-0" style="font-size:.87rem;">Full-screen enforcement. Tab switch detection. Copy-paste and keyboard shortcuts disabled at browser level.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="feat-card"><div class="feat-icon" style="background:#f0fdf4;color:var(--green);"><i class="bi bi-arrow-repeat"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">30-Second Auto-Save</h6><p class="text-muted mb-0" style="font-size:.87rem;">Answers saved every 30 seconds. Candidates can reconnect and resume from exactly where they left off.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="feat-card"><div class="feat-icon" style="background:#fff7ed;color:var(--orange);"><i class="bi bi-shuffle"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Per-Candidate Randomisation</h6><p class="text-muted mb-0" style="font-size:.87rem;">Every candidate gets a unique question order and option order. No two papers are identical.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="feat-card"><div class="feat-icon" style="background:#faf5ff;color:var(--purple);"><i class="bi bi-clock-fill"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Per-Section Timers</h6><p class="text-muted mb-0" style="font-size:.87rem;">Set different time limits for each section. Candidates cannot go back to completed sections.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="feat-card"><div class="feat-icon" style="background:#f0fdfa;color:#0d9488;"><i class="bi bi-eye"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Live Invigilator Dashboard</h6><p class="text-muted mb-0" style="font-size:.87rem;">See every candidate's status, progress, and flags in real time. Act on violations immediately.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="feat-card"><div class="feat-icon" style="background:#fee2e2;color:var(--red);"><i class="bi bi-camera-video"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">AI Webcam Proctoring</h6><p class="text-muted mb-0" style="font-size:.87rem;">On-device AI detects multiple faces, phone usage, gaze deviation, and audio anomalies without streaming video.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="feat-card"><div class="feat-icon" style="background:#fff7ed;color:var(--orange);"><i class="bi bi-geo-alt-fill"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">IP & Location Restriction</h6><p class="text-muted mb-0" style="font-size:.87rem;">Whitelist specific IP ranges or geo-locations. Block VPNs and proxy servers automatically.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="feat-card"><div class="feat-icon" style="background:#f8fafc;color:var(--navy);"><i class="bi bi-send-check-fill"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Auto-Submit at Deadline</h6><p class="text-muted mb-0" style="font-size:.87rem;">Exam closes at the configured end time. All unsubmitted answers are auto-saved and submitted automatically.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="feat-card"><div class="feat-icon" style="background:#fdf2f8;color:#be185d;"><i class="bi bi-bar-chart-fill"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Instant Rank Lists</h6><p class="text-muted mb-0" style="font-size:.87rem;">Rank lists and score cards published within 90 seconds of exam close. No waiting for batch jobs.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="feat-card"><div class="feat-icon" style="background:#f0fdf4;color:var(--green);"><i class="bi bi-patch-check-fill"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Auto Certificates</h6><p class="text-muted mb-0" style="font-size:.87rem;">QR-verified digital certificates issued to passing candidates the moment results are published.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="feat-card"><div class="feat-icon" style="background:#eff6ff;color:var(--blue);"><i class="bi bi-wifi-off"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Offline / LAN Mode</h6><p class="text-muted mb-0" style="font-size:.87rem;">Run exams in rural CBT centres without reliable internet. Syncs to cloud when connectivity returns.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="feat-card"><div class="feat-icon" style="background:#faf5ff;color:var(--purple);"><i class="bi bi-fingerprint"></i></div><h6 class="fw-bold mb-2" style="color:var(--navy);">Identity Verification</h6><p class="text-muted mb-0" style="font-size:.87rem;">Aadhaar e-KYC and photo match at login. Biometric terminal integration for CBT halls.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <span class="badge mb-2 px-3 py-2" style="background:#eff6ff;color:var(--blue);font-size:.78rem;">Exam Lifecycle</span>
+        <h2 class="fw-bold mb-3" style="color:var(--navy);">From setup to results in one platform</h2>
+        <p class="text-muted">Every stage of a live exam handled end-to-end with zero third-party tools needed.</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="tl-item"><div class="tl-dot" style="background:#eff6ff;color:var(--blue);"><i class="bi bi-gear-fill"></i></div><div><h6 class="fw-bold mb-1" style="color:var(--navy);">Exam Configuration</h6><p class="text-muted mb-0" style="font-size:.87rem;">Set name, duration, sections, marking scheme, negative marking, randomisation, and access window. Done in under 10 minutes.</p></div></div>
+        <div class="tl-item"><div class="tl-dot" style="background:#faf5ff;color:var(--purple);"><i class="bi bi-person-plus-fill"></i></div><div><h6 class="fw-bold mb-1" style="color:var(--navy);">Candidate Onboarding</h6><p class="text-muted mb-0" style="font-size:.87rem;">Upload CSV or add individually. Auto-send personalised invite emails with login credentials and exam instructions.</p></div></div>
+        <div class="tl-item"><div class="tl-dot" style="background:#fff7ed;color:var(--orange);"><i class="bi bi-clock-fill"></i></div><div><h6 class="fw-bold mb-1" style="color:var(--navy);">Scheduled Start</h6><p class="text-muted mb-0" style="font-size:.87rem;">Exam auto-opens at the configured date and time. Browser lockdown activates instantly on entry.</p></div></div>
+        <div class="tl-item"><div class="tl-dot" style="background:#f0fdf4;color:var(--green);"><i class="bi bi-activity"></i></div><div><h6 class="fw-bold mb-1" style="color:var(--navy);">Live Session</h6><p class="text-muted mb-0" style="font-size:.87rem;">Auto-save every 30 seconds. Real-time invigilator dashboard. AI proctoring flags reviewed live or post-exam.</p></div></div>
+        <div class="tl-item"><div class="tl-dot" style="background:#f0fdfa;color:#0d9488;"><i class="bi bi-check-circle-fill"></i></div><div><h6 class="fw-bold mb-1" style="color:var(--navy);">Auto-Close & Submit</h6><p class="text-muted mb-0" style="font-size:.87rem;">Exam closes at configured end time. Unsubmitted answers are auto-saved. No candidate can continue after close.</p></div></div>
+        <div class="tl-item"><div class="tl-dot" style="background:#f1f5f9;color:var(--navy);"><i class="bi bi-bar-chart-fill"></i></div><div><h6 class="fw-bold mb-1" style="color:var(--navy);">Instant Results</h6><p class="text-muted mb-0" style="font-size:.87rem;">Rank lists, score cards, and topic heatmaps published within 90 seconds of exam close.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-2" style="color:var(--navy);">Live exam features by plan</h2>
+    <p class="text-center text-muted mb-5">Every plan can run live exams. Advanced controls unlock on higher tiers.</p>
+    <div class="table-responsive rounded-3 border shadow-sm">
+      <table class="table cmp mb-0 bg-white">
+        <thead><tr><th style="width:44%;">Feature</th><th class="text-center">Starter</th><th class="text-center" style="background:#eff6ff;">Professional</th><th class="text-center">Enterprise</th></tr></thead>
+        <tbody>
+          <tr><td class="text-muted">Simultaneous exams</td><td class="text-center" style="font-size:.82rem;font-weight:600;color:var(--navy);">5 exams</td><td class="text-center bg-light" style="font-size:.82rem;font-weight:600;color:var(--navy);">Unlimited</td><td class="text-center" style="font-size:.82rem;font-weight:600;color:var(--navy);">Unlimited</td></tr>
+          <tr><td class="text-muted">Candidate limit / month</td><td class="text-center" style="font-size:.82rem;font-weight:600;color:var(--navy);">500</td><td class="text-center bg-light" style="font-size:.82rem;font-weight:600;color:var(--navy);">5,000</td><td class="text-center" style="font-size:.82rem;font-weight:600;color:var(--navy);">Unlimited</td></tr>
+          <tr><td class="text-muted">30-second auto-save</td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">Browser lockdown & tab-switch detection</td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">Question randomisation</td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">Per-section timers & negative marking</td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">AI webcam proctoring</td><td class="text-center"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">Live invigilator dashboard</td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">IP / geo restriction</td><td class="text-center"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-check-circle-fill chk fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">Live video proctoring (human)</td><td class="text-center"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">Identity verification (e-KYC)</td><td class="text-center"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">LAN / offline mode for CBT centres</td><td class="text-center"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+          <tr><td class="text-muted">99.99% uptime SLA</td><td class="text-center"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center bg-light"><i class="bi bi-x-circle-fill crs fs-5"></i></td><td class="text-center"><i class="bi bi-check-circle-fill chk fs-5"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="text-center mt-4"><a href="/pricing" class="btn btn-outline-primary px-4">See full pricing →</a></div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container" style="max-width:800px;">
+    <div style="border-left:5px solid var(--blue);background:#f8faff;border-radius:0 14px 14px 0;padding:28px 32px;">
+      <i class="bi bi-quote fs-1 mb-3 d-block" style="color:var(--blue);opacity:.35;"></i>
+      <p class="fs-5 fst-italic text-muted mb-4">"We ran JEE mock tests for 50,000 students simultaneously. Not a single crash. Rank lists were live within 90 seconds of exam close. Our previous system used to melt at 8,000 users — ExamRankers handled 6 times that without blinking."</p>
+      <div class="d-flex align-items-center gap-3">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;">P</div>
+        <div><strong style="color:var(--navy);">Priya Nair</strong><div class="text-muted small">Director, EduVision Academy</div></div>
+        <div class="ms-auto"><i class="bi bi-star-fill" style="color:#f59e0b;"></i><i class="bi bi-star-fill" style="color:#f59e0b;"></i><i class="bi bi-star-fill" style="color:#f59e0b;"></i><i class="bi bi-star-fill" style="color:#f59e0b;"></i><i class="bi bi-star-fill" style="color:#f59e0b;"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 text-center" style="background:linear-gradient(135deg,var(--navy),#111b47);">
+  <div class="container">
+    <h2 class="fw-bold text-white mb-3">Ready to run your first live exam?</h2>
+    <p class="mb-4" style="color:#94a3b8;max-width:480px;margin:0 auto 1.5rem;">Set up an exam in under 10 minutes. 30-day free trial — no credit card required.</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a href="/contact" class="btn btn-primary btn-lg px-5">Start Free Trial</a>
+      <a href="/contact" class="btn btn-outline-light btn-lg px-4">Book a Demo</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../templates/footer') %>

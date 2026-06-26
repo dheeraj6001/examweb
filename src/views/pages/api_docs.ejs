@@ -1,0 +1,234 @@
+<%- include('../templates/header') %>
+
+<style>
+:root{--navy:#0b1437;--blue:#1a56db;}
+.api-hero{background:linear-gradient(135deg,var(--navy),#111b47);padding:60px 0 40px;}
+.api-sidebar{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow-y:auto;}
+.api-nav-link{display:block;padding:6px 14px;font-size:.83rem;color:#94a3b8;text-decoration:none;border-left:2px solid transparent;transition:.12s;}
+.api-nav-link:hover,.api-nav-link.active{color:#fff;border-left-color:var(--blue);}
+.api-nav-head{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:#475569;padding:14px 14px 4px;font-weight:700;}
+.method-badge{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:5px;font-family:monospace;}
+.get{background:#dcfce7;color:#166534;}
+.post{background:#dbeafe;color:#1e40af;}
+.put{background:#fef3c7;color:#92400e;}
+.del{background:#fee2e2;color:#991b1b;}
+.code-block{background:#0f172a;border-radius:10px;padding:20px;font-family:monospace;font-size:.83rem;line-height:1.7;overflow-x:auto;}
+.code-block .kw{color:#7dd3fc;}
+.code-block .str{color:#86efac;}
+.code-block .num{color:#fda4af;}
+.code-block .cm{color:#64748b;}
+.endpoint-row{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px 20px;margin-bottom:10px;}
+.endpoint-path{font-family:monospace;font-size:.87rem;color:var(--navy);font-weight:600;}
+</style>
+
+<div class="api-hero">
+  <div class="container">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <span class="badge py-2 px-3" style="background:#1e293b;color:#7dd3fc;font-size:.78rem;font-family:monospace;">REST API v1</span>
+      <span class="badge py-2 px-3" style="background:#1e293b;color:#86efac;font-size:.78rem;">JSON · JWT Auth</span>
+    </div>
+    <h1 class="fw-bold text-white mb-2">API Documentation</h1>
+    <p style="color:#94a3b8;">Base URL: <code style="background:#1e293b;color:#7dd3fc;padding:3px 10px;border-radius:5px;">/api/</code></p>
+  </div>
+</div>
+
+<section class="py-5">
+  <div class="container-fluid px-4">
+    <div class="row g-4">
+
+      <!-- Sidebar -->
+      <div class="col-lg-2 d-none d-lg-block">
+        <div class="api-sidebar" style="background:var(--navy);border-radius:12px;padding:12px 0;">
+          <div class="api-nav-head">Overview</div>
+          <a href="#auth" class="api-nav-link active">Authentication</a>
+          <a href="#errors" class="api-nav-link">Error Codes</a>
+          <a href="#rate" class="api-nav-link">Rate Limits</a>
+          <div class="api-nav-head">Auth</div>
+          <a href="#ep-login" class="api-nav-link">POST /auth/login</a>
+          <a href="#ep-me" class="api-nav-link">GET /auth/me</a>
+          <div class="api-nav-head">Blog</div>
+          <a href="#ep-blog" class="api-nav-link">GET /blog</a>
+          <a href="#ep-blog-show" class="api-nav-link">GET /blog/:slug</a>
+          <div class="api-nav-head">Admin</div>
+          <a href="#ep-admin-blog" class="api-nav-link">Admin Blog CRUD</a>
+          <a href="#ep-admin-settings" class="api-nav-link">Admin Settings</a>
+          <a href="#ep-admin-testimonials" class="api-nav-link">Testimonials</a>
+          <a href="#ep-admin-faqs" class="api-nav-link">FAQs</a>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="col-lg-10">
+
+        <!-- Auth section -->
+        <div id="auth" class="mb-5">
+          <h3 class="fw-bold mb-3" style="color:var(--navy);">Authentication</h3>
+          <p class="text-muted mb-4">ExamRankers uses JWT (JSON Web Token) Bearer authentication for all admin endpoints. Public endpoints (blog list, testimonials, FAQs) require no authentication.</p>
+
+          <h5 class="fw-bold mb-3" style="color:var(--navy);">Getting a token</h5>
+          <div class="code-block mb-4">
+<span class="kw">POST</span> /api/auth/login
+
+<span class="cm">// Request body</span>
+{
+  <span class="str">"username"</span>: <span class="str">"admin"</span>,
+  <span class="str">"password"</span>: <span class="str">"your_password"</span>
+}
+
+<span class="cm">// Response 200</span>
+{
+  <span class="str">"success"</span>: <span class="kw">true</span>,
+  <span class="str">"message"</span>: <span class="str">"Login successful"</span>,
+  <span class="str">"data"</span>: {
+    <span class="str">"token"</span>: <span class="str">"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."</span>,
+    <span class="str">"expires_in"</span>: <span class="num">86400</span>,
+    <span class="str">"admin"</span>: { <span class="str">"id"</span>: <span class="num">1</span>, <span class="str">"name"</span>: <span class="str">"Admin"</span>, <span class="str">"email"</span>: <span class="str">"admin@examrankers.com"</span> }
+  }
+}
+          </div>
+
+          <h5 class="fw-bold mb-3" style="color:var(--navy);">Using the token</h5>
+          <div class="code-block mb-4">
+<span class="cm">// Pass the JWT in the Authorization header</span>
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+          </div>
+
+          <h5 class="fw-bold mb-3" style="color:var(--navy);">JavaScript example</h5>
+          <div class="code-block">
+<span class="kw">const</span> token = localStorage.getItem(<span class="str">'er_token'</span>);
+
+<span class="kw">const</span> res = <span class="kw">await</span> fetch(<span class="str">'/api/admin/blog'</span>, {
+  method: <span class="str">'GET'</span>,
+  headers: {
+    <span class="str">'Authorization'</span>: <span class="str">`Bearer ${token}`</span>,
+    <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span>
+  }
+});
+<span class="kw">const</span> data = <span class="kw">await</span> res.json();
+          </div>
+        </div>
+
+        <!-- Error codes -->
+        <div id="errors" class="mb-5">
+          <h3 class="fw-bold mb-3" style="color:var(--navy);">Error Codes</h3>
+          <div class="table-responsive">
+            <table class="table table-bordered" style="font-size:.87rem;">
+              <thead style="background:#f8fafc;">
+                <tr><th>Status</th><th>Code</th><th>Meaning</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="badge" style="background:#dcfce7;color:#166534;">200</span></td><td><code>OK</code></td><td class="text-muted">Request succeeded</td></tr>
+                <tr><td><span class="badge" style="background:#dcfce7;color:#166534;">201</span></td><td><code>Created</code></td><td class="text-muted">Resource created successfully</td></tr>
+                <tr><td><span class="badge" style="background:#fef3c7;color:#92400e;">400</span></td><td><code>Bad Request</code></td><td class="text-muted">Missing or invalid request body</td></tr>
+                <tr><td><span class="badge" style="background:#fef3c7;color:#92400e;">401</span></td><td><code>Unauthorized</code></td><td class="text-muted">Missing or invalid JWT token</td></tr>
+                <tr><td><span class="badge" style="background:#fef3c7;color:#92400e;">403</span></td><td><code>Forbidden</code></td><td class="text-muted">Valid token but insufficient permissions</td></tr>
+                <tr><td><span class="badge" style="background:#fef3c7;color:#92400e;">404</span></td><td><code>Not Found</code></td><td class="text-muted">Resource does not exist</td></tr>
+                <tr><td><span class="badge" style="background:#fee2e2;color:#991b1b;">500</span></td><td><code>Server Error</code></td><td class="text-muted">Unexpected error — contact support</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Rate limits -->
+        <div id="rate" class="mb-5">
+          <h3 class="fw-bold mb-3" style="color:var(--navy);">Rate Limits</h3>
+          <p class="text-muted mb-3">API requests are rate-limited per IP address. Response headers include your current usage.</p>
+          <div class="code-block mb-3">
+X-RateLimit-Limit: <span class="num">120</span>
+X-RateLimit-Remaining: <span class="num">117</span>
+X-RateLimit-Reset: <span class="num">1719000000</span>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-4"><div class="border rounded-3 p-3 bg-white text-center"><div class="fw-bold" style="color:var(--navy);">120 req / minute</div><div class="text-muted small">Public endpoints</div></div></div>
+            <div class="col-md-4"><div class="border rounded-3 p-3 bg-white text-center"><div class="fw-bold" style="color:var(--navy);">60 req / minute</div><div class="text-muted small">Admin endpoints</div></div></div>
+            <div class="col-md-4"><div class="border rounded-3 p-3 bg-white text-center"><div class="fw-bold" style="color:var(--navy);">10 req / minute</div><div class="text-muted small">Auth endpoints</div></div></div>
+          </div>
+        </div>
+
+        <!-- Public endpoints -->
+        <h3 id="ep-blog" class="fw-bold mb-4" style="color:var(--navy);">Endpoints</h3>
+
+        <div class="mb-5">
+          <h5 class="fw-bold mb-3" style="color:var(--navy);">Blog & Public (no auth required)</h5>
+          <div class="endpoint-row">
+            <div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge get">GET</span><span class="endpoint-path">GET /api/blog</span></div>
+            <p class="text-muted mb-0 small">List published blog posts &nbsp;·&nbsp; <code class="text-muted">?limit=10&offset=0&category=Tips</code></p>
+          </div>
+          <div id="ep-blog-show" class="endpoint-row">
+            <div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge get">GET</span><span class="endpoint-path">GET /api/blog/:slug</span></div>
+            <p class="text-muted mb-0 small">Get a single post by slug</p>
+          </div>
+          <div class="endpoint-row">
+            <div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge get">GET</span><span class="endpoint-path">GET /api/testimonials</span></div>
+            <p class="text-muted mb-0 small">List published testimonials</p>
+          </div>
+          <div class="endpoint-row">
+            <div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge get">GET</span><span class="endpoint-path">GET /api/faqs</span></div>
+            <p class="text-muted mb-0 small">List published FAQs</p>
+          </div>
+          <div class="endpoint-row">
+            <div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge get">GET</span><span class="endpoint-path">GET /api/settings</span></div>
+            <p class="text-muted mb-0 small">Get public site settings</p>
+          </div>
+        </div>
+
+        <!-- Admin blog -->
+        <div id="ep-admin-blog" class="mb-5">
+          <h5 class="fw-bold mb-3" style="color:var(--navy);">Admin — Blog <span class="badge ms-2 py-1 px-2" style="background:#faf5ff;color:#7c3aed;font-size:.72rem;">JWT Required</span></h5>
+          <div class="endpoint-row"><div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge get">GET</span><span class="endpoint-path">GET /api/blog/admin</span></div><p class="text-muted mb-0 small">List all blog posts (including drafts)</p></div>
+          <div class="endpoint-row"><div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge post">POST</span><span class="endpoint-path">POST /api/blog/admin</span></div><p class="text-muted mb-0 small">Create a new blog post</p></div>
+          <div class="endpoint-row"><div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge get">GET</span><span class="endpoint-path">GET /api/blog/admin/:id</span></div><p class="text-muted mb-0 small">Get a single post by ID</p></div>
+          <div class="endpoint-row"><div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge put">PUT</span><span class="endpoint-path">PUT /api/blog/admin/:id</span></div><p class="text-muted mb-0 small">Update a post</p></div>
+          <div class="endpoint-row"><div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge del">DELETE</span><span class="endpoint-path">DELETE /api/blog/admin/:id</span></div><p class="text-muted mb-0 small">Delete a post</p></div>
+
+          <h6 class="fw-bold mt-4 mb-2" style="color:var(--navy);">POST /api/blog/admin — Request body</h6>
+          <div class="code-block">
+{
+  <span class="str">"title"</span>:      <span class="str">"My Blog Post Title"</span>,      <span class="cm">// required</span>
+  <span class="str">"content"</span>:    <span class="str">"&lt;p&gt;HTML content here&lt;/p&gt;"</span>, <span class="cm">// required</span>
+  <span class="str">"excerpt"</span>:    <span class="str">"Short summary"</span>,             <span class="cm">// optional</span>
+  <span class="str">"category"</span>:   <span class="str">"Tips"</span>,                      <span class="cm">// optional</span>
+  <span class="str">"image"</span>:      <span class="str">"https://..."</span>,              <span class="cm">// optional</span>
+  <span class="str">"status"</span>:     <span class="str">"published"</span>                  <span class="cm">// "published" | "draft"</span>
+}
+          </div>
+        </div>
+
+        <!-- Admin settings -->
+        <div id="ep-admin-settings" class="mb-5">
+          <h5 class="fw-bold mb-3" style="color:var(--navy);">Admin — Settings <span class="badge ms-2 py-1 px-2" style="background:#faf5ff;color:#7c3aed;font-size:.72rem;">JWT Required</span></h5>
+          <div class="endpoint-row mb-2"><div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge get">GET</span><span class="endpoint-path">GET /api/settings/admin</span></div><p class="text-muted mb-0 small">Get all site settings as key→value object</p></div>
+          <div class="endpoint-row"><div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge put">PUT</span><span class="endpoint-path">PUT /api/settings/admin</span></div><p class="text-muted mb-0 small">Update settings. Send any subset of keys to update only those fields.</p></div>
+        </div>
+
+        <!-- Admin testimonials -->
+        <div id="ep-admin-testimonials" class="mb-5">
+          <h5 class="fw-bold mb-3" style="color:var(--navy);">Admin — Testimonials <span class="badge ms-2 py-1 px-2" style="background:#faf5ff;color:#7c3aed;font-size:.72rem;">JWT Required</span></h5>
+          <div class="endpoint-row"><div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge get">GET</span><span class="endpoint-path">GET /api/testimonials/admin</span></div><p class="text-muted mb-0 small">List all testimonials</p></div>
+          <div class="endpoint-row"><div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge post">POST</span><span class="endpoint-path">POST /api/testimonials/admin</span></div><p class="text-muted mb-0 small">Create a testimonial</p></div>
+          <div class="endpoint-row"><div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge put">PUT</span><span class="endpoint-path">PUT /api/testimonials/admin/:id</span></div><p class="text-muted mb-0 small">Update a testimonial</p></div>
+          <div class="endpoint-row"><div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge del">DELETE</span><span class="endpoint-path">DELETE /api/testimonials/admin/:id</span></div><p class="text-muted mb-0 small">Delete a testimonial</p></div>
+        </div>
+
+        <!-- Admin FAQs -->
+        <div id="ep-admin-faqs" class="mb-5">
+          <h5 class="fw-bold mb-3" style="color:var(--navy);">Admin — FAQs <span class="badge ms-2 py-1 px-2" style="background:#faf5ff;color:#7c3aed;font-size:.72rem;">JWT Required</span></h5>
+          <div class="endpoint-row"><div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge get">GET</span><span class="endpoint-path">GET /api/faqs/admin</span></div><p class="text-muted mb-0 small">List all FAQs</p></div>
+          <div class="endpoint-row"><div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge post">POST</span><span class="endpoint-path">POST /api/faqs/admin</span></div><p class="text-muted mb-0 small">Create a FAQ</p></div>
+          <div class="endpoint-row"><div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge put">PUT</span><span class="endpoint-path">PUT /api/faqs/admin/:id</span></div><p class="text-muted mb-0 small">Update a FAQ</p></div>
+          <div class="endpoint-row"><div class="d-flex align-items-center gap-3 mb-2"><span class="method-badge del">DELETE</span><span class="endpoint-path">DELETE /api/faqs/admin/:id</span></div><p class="text-muted mb-0 small">Delete a FAQ</p></div>
+        </div>
+
+        <!-- CTA -->
+        <div class="border rounded-3 p-4 text-center" style="background:linear-gradient(135deg,var(--navy),#111b47);">
+          <h5 class="fw-bold text-white mb-2">Need help integrating?</h5>
+          <p class="mb-3" style="color:#94a3b8;">Our team can help you connect ExamRankers to your systems.</p>
+          <a href="/contact" class="btn btn-primary px-4">Contact Support →</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../templates/footer') %>

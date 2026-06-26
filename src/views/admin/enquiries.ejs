@@ -1,0 +1,278 @@
+<%- include('./_header') %>
+
+<style>
+  .status-new      { background:#dbeafe;color:#1e40af;font-size:.7rem;padding:2px 10px;border-radius:20px;white-space:nowrap; }
+  .status-read     { background:#f1f5f9;color:#64748b;font-size:.7rem;padding:2px 10px;border-radius:20px;white-space:nowrap; }
+  .status-archived { background:#fef3c7;color:#92400e;font-size:.7rem;padding:2px 10px;border-radius:20px;white-space:nowrap; }
+  .er-pagination a,.er-pagination span { display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:6px;font-size:.8rem;text-decoration:none;border:1px solid #e2e8f0;color:#475569;transition:all .15s; }
+  .er-pagination a:hover { background:#f1f5f9; }
+  .er-pagination .active { background:#1a56db;color:#fff;border-color:#1a56db; }
+  .er-pagination .disabled { opacity:.4;pointer-events:none; }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h5 class="fw-bold mb-0">Enquiries</h5>
+    <p class="text-muted small mb-0">Contact form submissions</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <select id="filter-status" class="form-select form-select-sm" style="width:auto;" onchange="applyFilter()">
+      <option value="">All Status</option>
+      <option value="new">New</option>
+      <option value="read">Read</option>
+      <option value="archived">Archived</option>
+    </select>
+    <select id="filter-limit" class="form-select form-select-sm" style="width:auto;" onchange="applyFilter()">
+      <option value="15">15 / page</option>
+      <option value="25">25 / page</option>
+      <option value="50">50 / page</option>
+    </select>
+  </div>
+</div>
+
+<div class="er-card">
+  <div class="er-card-body p-0">
+    <div id="enquiry-table">
+      <div class="text-center py-5 text-muted"><span class="spinner-border spinner-border-sm me-2"></span>Loading…</div>
+    </div>
+  </div>
+</div>
+
+<!-- Bug fix: use d-none class (display:none !important) so it beats d-flex !important -->
+<div id="pagination-wrap" class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2 d-none">
+  <div id="page-info" class="text-muted small"></div>
+  <nav><div id="page-links" class="er-pagination d-flex gap-1 flex-wrap"></div></nav>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal fade" id="eqModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold"><i class="bi bi-envelope me-2 text-muted"></i><span id="eq-name"></span></h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3 mb-3">
+          <div class="col-sm-4">
+            <div class="text-muted small fw-semibold mb-1">Email</div>
+            <a id="eq-email" href="#" class="fw-semibold" style="font-size:.85rem;word-break:break-all;"></a>
+          </div>
+          <div class="col-sm-4">
+            <div class="text-muted small fw-semibold mb-1">Phone</div>
+            <div id="eq-phone" style="font-size:.85rem;"></div>
+          </div>
+          <div class="col-sm-4">
+            <div class="text-muted small fw-semibold mb-1">Candidates / Service</div>
+            <div id="eq-service" style="font-size:.85rem;"></div>
+          </div>
+          <div class="col-sm-6">
+            <div class="text-muted small fw-semibold mb-1">Organisation</div>
+            <div id="eq-org" class="fw-semibold" style="font-size:.85rem;"></div>
+          </div>
+          <div class="col-sm-6">
+            <div class="text-muted small fw-semibold mb-1">Organisation Type</div>
+            <div id="eq-org-type" style="font-size:.85rem;"></div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <div class="text-muted small fw-semibold mb-1">Message</div>
+          <div id="eq-message" class="p-3 bg-light rounded" style="white-space:pre-wrap;font-size:.87rem;line-height:1.6;min-height:60px;"></div>
+        </div>
+        <div class="text-muted small" id="eq-date"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="eq-archive-btn" class="btn btn-outline-warning btn-sm me-auto" onclick="archiveCurrent()">
+          <i class="bi bi-archive me-1"></i>Archive
+        </button>
+        <button class="btn btn-light btn-sm" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteCurrent()">
+          <i class="bi bi-trash me-1"></i>Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function escHtml(s) { return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtDate(d) {
+  if (!d) return '—';
+  return new Date(d).toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+}
+
+let state     = { page: 1, limit: 15, status: '' };
+let currentId = null;
+let eqModal;
+
+// Bug fix: store items locally so viewEnquiry can read data without re-fetching
+const _items = {};
+
+async function loadEnquiries() {
+  document.getElementById('enquiry-table').innerHTML =
+    '<div class="text-center py-5 text-muted"><span class="spinner-border spinner-border-sm me-2"></span>Loading…</div>';
+
+  const qs = new URLSearchParams({ page: state.page, limit: state.limit });
+  if (state.status) qs.set('status', state.status);
+
+  const res = await ER.get('admin/enquiries?' + qs.toString());
+  if (!res.success) { ER.toast(res.message, 'error'); return; }
+
+  const { items, total, page, per_page, last_page } = res.data;
+
+  // Populate local store
+  items.forEach(q => { _items[q.id] = q; });
+
+  renderTable(items);
+  renderPagination(page, last_page, total, per_page);
+}
+
+function renderTable(items) {
+  const wrap = document.getElementById('pagination-wrap');
+
+  if (!items.length) {
+    document.getElementById('enquiry-table').innerHTML =
+      '<div class="text-center py-5 text-muted"><i class="bi bi-envelope fs-1 d-block mb-2 opacity-25"></i>No enquiries found.</div>';
+    wrap.classList.add('d-none');   // Bug fix: classList beats d-flex !important
+    return;
+  }
+
+  document.getElementById('enquiry-table').innerHTML = `
+    <table class="table er-tbl mb-0">
+      <thead><tr>
+        <th class="px-4">Name</th>
+        <th>Email / Phone</th>
+        <th>Organisation</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th class="text-end pe-4">Actions</th>
+      </tr></thead>
+      <tbody>
+        ${items.map(q => `
+        <tr class="${q.status === 'new' ? 'table-active' : ''}">
+          <td class="px-4 fw-semibold" style="white-space:nowrap;">${escHtml(q.first_name)} ${escHtml(q.last_name)}</td>
+          <td>
+            <div><a href="mailto:${escHtml(q.email)}" class="text-decoration-none">${escHtml(q.email)}</a></div>
+            ${q.phone ? `<div class="text-muted" style="font-size:.75rem;">${escHtml(q.phone)}</div>` : ''}
+          </td>
+          <td>
+            <div class="fw-semibold" style="font-size:.83rem;">${escHtml(q.org || '—')}</div>
+            ${q.org_type ? `<div class="text-muted" style="font-size:.75rem;">${escHtml(q.org_type)}</div>` : ''}
+          </td>
+          <td><span class="status-${escHtml(q.status)}">${escHtml(q.status)}</span></td>
+          <td class="text-muted" style="font-size:.78rem;white-space:nowrap;">${fmtDate(q.created_at)}</td>
+          <td class="text-end pe-4">
+            <button onclick="viewEnquiry('${q.id}')" class="btn btn-sm btn-outline-primary py-0 px-2 me-1">View</button>
+            <button onclick="deleteEnquiry('${q.id}')" class="btn btn-sm btn-outline-danger py-0 px-2">Delete</button>
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+
+  wrap.classList.remove('d-none'); // Bug fix: remove d-none to reveal
+}
+
+function renderPagination(page, lastPage, total, perPage) {
+  const from = total ? (page - 1) * perPage + 1 : 0;
+  const to   = Math.min(page * perPage, total);
+  document.getElementById('page-info').textContent = `Showing ${from}–${to} of ${total} enquiries`;
+
+  const links = [];
+
+  links.push(page > 1
+    ? `<a href="#" onclick="goPage(${page-1});return false;">&lsaquo;</a>`
+    : `<span class="disabled">&lsaquo;</span>`);
+
+  for (const p of pageRange(page, lastPage)) {
+    if (p === '…') {
+      links.push(`<span style="border:none;color:#94a3b8;">…</span>`);
+    } else {
+      links.push(p === page
+        ? `<span class="active">${p}</span>`
+        : `<a href="#" onclick="goPage(${p});return false;">${p}</a>`);
+    }
+  }
+
+  links.push(page < lastPage
+    ? `<a href="#" onclick="goPage(${page+1});return false;">&rsaquo;</a>`
+    : `<span class="disabled">&rsaquo;</span>`);
+
+  document.getElementById('page-links').innerHTML = links.join('');
+}
+
+function pageRange(current, last) {
+  if (last <= 7) return Array.from({ length: last }, (_, i) => i + 1);
+  const pages = [1];
+  if (current > 3)  pages.push('…');
+  for (let p = Math.max(2, current - 1); p <= Math.min(last - 1, current + 1); p++) pages.push(p);
+  if (current < last - 2) pages.push('…');
+  pages.push(last);
+  return pages;
+}
+
+function goPage(p) { state.page = p; loadEnquiries(); }
+
+function applyFilter() {
+  state.status = document.getElementById('filter-status').value;
+  state.limit  = parseInt(document.getElementById('filter-limit').value, 10);
+  state.page   = 1;
+  loadEnquiries();
+}
+
+// ── Detail modal ──────────────────────────────────────────────────
+
+function viewEnquiry(id) {
+  // Bug fix: read from local store immediately — no API round-trip before opening
+  const q = _items[id];
+  if (!q) return;
+
+  currentId = id;
+  document.getElementById('eq-name').textContent     = q.first_name + ' ' + q.last_name;
+  const emailEl = document.getElementById('eq-email');
+  emailEl.textContent = q.email;
+  emailEl.href        = 'mailto:' + q.email;
+  document.getElementById('eq-phone').textContent    = q.phone    || '—';
+  document.getElementById('eq-service').textContent  = q.service  || '—';
+  document.getElementById('eq-org').textContent      = q.org      || '—';
+  document.getElementById('eq-org-type').textContent = q.org_type || '—';
+  document.getElementById('eq-message').textContent  = q.message  || '—';
+  document.getElementById('eq-date').textContent     = 'Received: ' + fmtDate(q.created_at);
+  document.getElementById('eq-archive-btn').style.display = q.status === 'archived' ? 'none' : '';
+
+  if (!eqModal) eqModal = new bootstrap.Modal(document.getElementById('eqModal'));
+  eqModal.show();
+
+  // Mark as read in background only if currently new
+  if (q.status === 'new') {
+    ER.put('admin/enquiries/' + id + '/read', {}).then(() => {
+      if (_items[id]) _items[id].status = 'read';
+      loadEnquiries();
+    });
+  }
+}
+
+async function archiveCurrent() {
+  if (!currentId) return;
+  const res = await ER.put('admin/enquiries/' + currentId + '/archive', {});
+  if (res.success) { eqModal.hide(); ER.toast('Archived'); loadEnquiries(); }
+  else ER.toast(res.message, 'error');
+}
+
+async function deleteCurrent() {
+  if (!currentId || !confirm('Delete this enquiry permanently?')) return;
+  const res = await ER.delete('admin/enquiries/' + currentId);
+  if (res.success) { eqModal.hide(); ER.toast('Deleted'); loadEnquiries(); }
+  else ER.toast(res.message, 'error');
+}
+
+async function deleteEnquiry(id) {
+  if (!confirm('Delete this enquiry permanently?')) return;
+  const res = await ER.delete('admin/enquiries/' + id);
+  if (res.success) { ER.toast('Deleted'); loadEnquiries(); }
+  else ER.toast(res.message, 'error');
+}
+
+loadEnquiries();
+</script>
+
+<%- include('./_footer') %>

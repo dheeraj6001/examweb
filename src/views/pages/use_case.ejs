@@ -1,0 +1,221 @@
+<%- include('../templates/header') %>
+
+<style>
+:root{--navy:#0b1437;--blue:#1a56db;--green:#16a34a;}
+.uc-hero{background:linear-gradient(135deg,var(--navy) 0%,#111b47 100%);padding:80px 0 0;position:relative;overflow:hidden;}
+.uc-hero h1{color:#fff;font-weight:800;}
+.uc-hero p{color:#94a3b8;}
+.uc-hero-img{width:100%;height:360px;object-fit:cover;border-radius:16px 16px 0 0;}
+.challenge-item{display:flex;gap:14px;align-items:flex-start;padding:16px;background:#fff;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:12px;}
+.challenge-item i{font-size:1.2rem;flex-shrink:0;margin-top:2px;}
+.feat-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;height:100%;transition:.18s;}
+.feat-card:hover{box-shadow:0 8px 30px rgba(0,0,0,.08);transform:translateY(-3px);}
+.feat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:14px;}
+.stat-box{text-align:center;padding:24px;background:var(--navy);border-radius:12px;}
+.stat-box .num{font-size:2rem;font-weight:800;color:#fff;line-height:1;}
+.stat-box .lbl{font-size:.78rem;color:#94a3b8;margin-top:6px;}
+.quote-card{background:#fff;border-radius:14px;border-left:5px solid var(--blue);padding:28px 32px;box-shadow:0 4px 24px rgba(0,0,0,.07);}
+.other-case{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;color:inherit;transition:.15s;font-size:.87rem;font-weight:600;}
+.other-case:hover{border-color:var(--blue);color:var(--blue);transform:translateX(3px);}
+</style>
+
+<!-- Hero -->
+<section class="uc-hero">
+  <div class="container">
+    <div class="row align-items-end">
+      <div class="col-lg-7 pb-5">
+        <span class="badge mb-3 px-3 py-2" style="background:rgba(255,255,255,.12);color:#93c5fd;font-size:.78rem;">
+          <i class="bi bi-mortarboard-fill me-1"></i>Coaching Institutes        </span>
+        <h1 class="display-5 mb-3">ExamRankers for Coaching Institutes</h1>
+        <p class="lead mb-4">Run JEE, NEET, UPSC, and board mock tests at scale. Instant rank lists, detailed analytics, and your own branded portal.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="https://examrankers.com/contact" class="btn btn-primary btn-lg px-5">Start Free Trial</a>
+          <a href="https://examrankers.com/pricing" class="btn btn-outline-light btn-lg px-4">View Pricing</a>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&amp;q=80" class="uc-hero-img" alt="Coaching Institutes">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Challenges -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <div class="badge mb-3 px-3 py-2" style="background:#eff6ff;color:#1a56db;font-size:.78rem;">Common Challenges</div>
+        <h2 class="fw-800 mb-3" style="color:var(--navy);">Sound familiar?</h2>
+        <p class="text-muted">These are the problems we hear most from Coaching Institutes. ExamRankers was built to solve all of them.</p>
+        <a href="https://examrankers.com/contact" class="btn btn-primary mt-3">Talk to Us →</a>
+      </div>
+      <div class="col-lg-7">
+                <div class="challenge-item">
+          <i class="bi bi-exclamation-triangle" style="color:#1a56db;"></i>
+          <span class="text-muted" style="font-size:.9rem;">Crash-prone systems during peak exam traffic of 10,000+ simultaneous users</span>
+        </div>
+                <div class="challenge-item">
+          <i class="bi bi-clock" style="color:#1a56db;"></i>
+          <span class="text-muted" style="font-size:.9rem;">Rank lists taking 48+ hours to publish after exam end</span>
+        </div>
+                <div class="challenge-item">
+          <i class="bi bi-files" style="color:#1a56db;"></i>
+          <span class="text-muted" style="font-size:.9rem;">Students seeing repeated questions across mock tests due to thin question banks</span>
+        </div>
+                <div class="challenge-item">
+          <i class="bi bi-person-badge" style="color:#1a56db;"></i>
+          <span class="text-muted" style="font-size:.9rem;">No brand consistency — students see vendor branding instead of institute identity</span>
+        </div>
+              </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="badge mb-2 px-3 py-2" style="background:#eff6ff;color:#1a56db;font-size:.78rem;">Built for Coaching Institutes</div>
+      <h2 class="fw-800" style="color:var(--navy);">Everything you need. Nothing you don't.</h2>
+    </div>
+    <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#eff6ff;color:#1a56db;"><i class="bi bi-lightning-fill"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">Auto-Scaling Infrastructure</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Handle 1 lakh concurrent exam-takers with zero downtime — auto-scales in seconds during traffic spikes.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#eff6ff;color:#1a56db;"><i class="bi bi-bar-chart-fill"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">Instant Rank Lists</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Rank lists, percentiles, and topic-wise reports published within 90 seconds of the last submission.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#eff6ff;color:#1a56db;"><i class="bi bi-shuffle"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">Smart Randomisation</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Draw from a deep question bank with difficulty-balanced randomisation. No two students see the same paper.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#eff6ff;color:#1a56db;"><i class="bi bi-palette-fill"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">White-Label Portal</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Your logo, your domain, your brand. Students never see ExamRankers branding anywhere.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#eff6ff;color:#1a56db;"><i class="bi bi-graph-up"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">Detailed Analytics</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Topic-wise accuracy, time-per-question, peer comparison, and improvement trend — for every student.</p>
+        </div>
+      </div>
+            <div class="col-md-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:#eff6ff;color:#1a56db;"><i class="bi bi-wifi-off"></i></div>
+          <h6 class="fw-700 mb-2" style="color:var(--navy);">Offline Mode</h6>
+          <p class="text-muted mb-0" style="font-size:.87rem;">Students in areas with poor connectivity can take exams offline. Answers sync when connectivity returns.</p>
+        </div>
+      </div>
+          </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="py-5" style="background:linear-gradient(135deg,#1a56db,#1a56dbdd);">
+  <div class="container">
+    <div class="row g-3">
+            <div class="col-6 col-lg-3">
+        <div class="stat-box">
+          <div class="num">50,000+</div>
+          <div class="lbl">Concurrent exam-takers supported</div>
+        </div>
+      </div>
+            <div class="col-6 col-lg-3">
+        <div class="stat-box">
+          <div class="num">90 sec</div>
+          <div class="lbl">Rank list generation time</div>
+        </div>
+      </div>
+            <div class="col-6 col-lg-3">
+        <div class="stat-box">
+          <div class="num">3×</div>
+          <div class="lbl">Faster result publication</div>
+        </div>
+      </div>
+            <div class="col-6 col-lg-3">
+        <div class="stat-box">
+          <div class="num">40%</div>
+          <div class="lbl">Reduction in student queries</div>
+        </div>
+      </div>
+          </div>
+  </div>
+</section>
+
+<!-- Quote -->
+<section class="py-5 bg-light">
+  <div class="container" style="max-width:760px;">
+    <div class="quote-card text-center">
+      <i class="bi bi-quote fs-1 mb-3 d-block" style="color:#1a56db;opacity:.4;"></i>
+      <p class="fs-5 fst-italic text-muted mb-4">"JEE mock tests for 50,000 students with zero downtime. Rank lists published within seconds of exam end. Rock solid."</p>
+      <strong style="color:var(--navy);">Priya Nair, Director — EduVision Academy</strong>
+    </div>
+  </div>
+</section>
+
+<!-- Other use cases -->
+<section class="py-5">
+  <div class="container">
+    <h5 class="fw-700 mb-4 text-center" style="color:var(--navy);">Explore other use cases</h5>
+    <div class="row g-3 justify-content-center">
+            <div class="col-md-4 col-lg-3">
+        <a href="https://examrankers.com/use-cases/universities" class="other-case" style="color:inherit;">
+          <i class="bi bi-bank fs-5" style="color:#0d9488;"></i>
+          <span>Universities &amp; Colleges</span>
+        </a>
+      </div>
+            <div class="col-md-4 col-lg-3">
+        <a href="https://examrankers.com/use-cases/corporate" class="other-case" style="color:inherit;">
+          <i class="bi bi-briefcase-fill fs-5" style="color:#7c3aed;"></i>
+          <span>Corporate L&amp;D</span>
+        </a>
+      </div>
+            <div class="col-md-4 col-lg-3">
+        <a href="https://examrankers.com/use-cases/government" class="other-case" style="color:inherit;">
+          <i class="bi bi-buildings-fill fs-5" style="color:#0b1437;"></i>
+          <span>Government &amp; PSU</span>
+        </a>
+      </div>
+            <div class="col-md-4 col-lg-3">
+        <a href="https://examrankers.com/use-cases/recruitment" class="other-case" style="color:inherit;">
+          <i class="bi bi-person-check-fill fs-5" style="color:#ea580c;"></i>
+          <span>Recruitment</span>
+        </a>
+      </div>
+            <div class="col-md-4 col-lg-3">
+        <a href="https://examrankers.com/use-cases/cbt" class="other-case" style="color:inherit;">
+          <i class="bi bi-pc-display fs-5" style="color:#be185d;"></i>
+          <span>CBT Centres</span>
+        </a>
+      </div>
+          </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 text-center" style="background:linear-gradient(135deg,var(--navy),#111b47);">
+  <div class="container">
+    <h2 class="fw-800 text-white mb-3">Ready to transform your coaching institutes assessments?</h2>
+    <p class="mb-4" style="color:#94a3b8;">Book a free 30-minute demo. No commitment, no credit card.</p>
+    <a href="https://examrankers.com/contact" class="btn btn-primary btn-lg px-5">Book a Free Demo</a>
+  </div>
+</section>
+
+
+<%- include('../templates/footer') %>
